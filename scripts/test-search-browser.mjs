@@ -36,10 +36,24 @@ try {
    assert(count>0,"no indexed results for "+item.q+"; status="+status);
    const hrefs=await page.locator(".ct-search-result h2 a").evaluateAll(nodes=>nodes.map(n=>new URL(n.href).pathname));
    assert(hrefs.every(h=>item.lang==="fr"?h.startsWith("/fr/"):!h.startsWith("/fr/")),"language leakage");
-   assert.equal(await page.locator("[data-ct-search-filters] button").count(),6);
+   assert.equal(await page.locator("[data-ct-search-filters] button").count(),7);
    assert.equal(jsErrors.length,0,jsErrors.join("; "));
    console.log(item.lang+" results:",count,"status:",status);
    await page.close();
+  });
+ }
+ for(const item of [{lang:"ar",path:"/accounting/",q:"المحاسبة"},{lang:"fr",path:"/fr/accounting/",q:"comptabilité"},{lang:"ar",path:"/accounting/",q:"AFL"},{lang:"fr",path:"/fr/accounting/",q:"AFL"}]){
+  await test(item.lang+" AFL search "+item.q,async()=>{
+   const page=await browser.newPage();
+   try{
+    await page.goto(origin+item.path,{waitUntil:"domcontentloaded"});
+    const input=page.locator("#header-placeholder .ct-global-search__input");
+    await input.waitFor({timeout:20000});
+    await input.fill(item.q);
+    const match=page.locator(".ct-global-search__item").filter({has:page.locator("strong")});
+    await page.waitForFunction(path=>Array.from(document.querySelectorAll(".ct-global-search__item")).some(a=>new URL(a.href).pathname.replace(/index\.html$/,"")===path),item.path,{timeout:30000});
+    assert(await match.count()>0);
+   }finally{await page.close()}
   });
  }
  await test("desktop subscriber and search coexist",async()=>{
