@@ -1,0 +1,25 @@
+# This AFL tree sits inside a public repository. Allow only reviewed summaries.
+/*
+!/.gitignore
+!/README.md
+!/CHANGELOG.md
+!/RELEASE_REGISTER.md
+!/ARCHITECTURE.md
+!/01_Governance/
+/01_Governance/*
+!/01_Governance/PUBLICATION.md
+!/05_Database/
+/05_Database/*
+!/05_Database/README.md
+!/07_Quality_Tests/
+/07_Quality_Tests/*
+!/07_Quality_Tests/SMOKE_VERIFICATION.md
+!/08_Deployment/
+/08_Deployment/*
+!/08_Deployment/README.md
+!/09_Operations/
+/09_Operations/*
+!/09_Operations/README.md
+!/11_Archive/
+/11_Archive/*
+!/11_Archive/README.md
