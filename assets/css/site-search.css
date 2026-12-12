@@ -43,3 +43,11 @@ html[lang="fr"] .ct-search-filters{direction:ltr;justify-content:flex-start}
 html[lang="ar"] .ct-search-page{direction:rtl;text-align:right}
 html[lang="ar"] .ct-search-page__form,
 html[lang="ar"] .ct-search-filters{direction:rtl;justify-content:flex-start}
+
+/* CT-08 account controls integrated with the shared utility bar */
+.subscriber-global-entry .ct08-account-entry{flex:0 1 390px;width:390px;max-width:100%;min-width:0;margin-inline:auto}
+.subscriber-global-entry .ct08-account-entry iframe{display:block;width:100%;height:52px;border:0}
+@media(max-width:900px){
+  .subscriber-global-entry .container.ct-global-search-bar{flex-wrap:wrap}
+  .subscriber-global-entry .ct08-account-entry{order:-1;flex:1 0 100%;width:100%}
+}
