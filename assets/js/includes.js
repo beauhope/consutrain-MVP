@@ -208,7 +208,7 @@ async function loadPartial(selector, filePath) {
         const searchCss = document.createElement("link");
         searchCss.rel = "stylesheet";
         searchCss.dataset.ctGlobalSearchCss = "true";
-        searchCss.href = new URL(`${getRootPath()}/assets/css/site-search.css?v=ct01-v1`, document.baseURI).href;
+        searchCss.href = new URL(`${getRootPath()}/assets/css/site-search.css?v=ct08-account-v2`, document.baseURI).href;
         document.head.appendChild(searchCss);
       }
       if (window.ConsuTrainSiteSearchReady) {
@@ -684,7 +684,7 @@ if (!document.querySelector('link[data-ct-global-search-css]')) {
   const searchCss = document.createElement("link");
   searchCss.rel = "stylesheet";
   searchCss.dataset.ctGlobalSearchCss = "true";
-  searchCss.href = new URL(`${getRootPath()}/assets/css/site-search.css?v=ct01-v1`, document.baseURI).href;
+  searchCss.href = new URL(`${getRootPath()}/assets/css/site-search.css?v=ct08-account-v2`, document.baseURI).href;
   document.head.appendChild(searchCss);
 }
 
