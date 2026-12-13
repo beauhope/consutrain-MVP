@@ -426,8 +426,13 @@
       var typeParam = cleanText(params.get("type") || params.get("request_type") || "", 80).toLowerCase();
       var itemParam = cleanText(params.get("item") || params.get("service") || params.get("course") || "", 180);
       var sourceParam = cleanText(params.get("source") || "", 120);
-      var requestType = requestTypeMap[typeParam] || (typeParam ? "طلب عرض سعر" : "");
-      var itemDisplayValue = itemLabelMap[itemParam.toLowerCase()] || itemParam.replace(/[-_]+/g, " ");
+      var requestType = Object.prototype.hasOwnProperty.call(requestTypeMap, typeParam)
+        ? requestTypeMap[typeParam]
+        : (typeParam ? "طلب عرض سعر" : "");
+      var itemKey = itemParam.toLowerCase();
+      var itemDisplayValue = Object.prototype.hasOwnProperty.call(itemLabelMap, itemKey)
+        ? itemLabelMap[itemKey]
+        : itemParam.replace(/[-_]+/g, " ").trim();
 
       if (requestType) {
         setSelectValue("requestType", requestType);
@@ -439,6 +444,7 @@
 
       form.addEventListener("submit", async function (event) {
         event.preventDefault();
+        if (submitButton.disabled) return;
 
         if (!form.checkValidity()) {
           form.reportValidity();
@@ -463,8 +469,7 @@
         }
 
         if (fieldValue("companyWebsite")) {
-          setStatus("تم استلام الطلب. سنراجع البيانات ونتواصل معك عند الحاجة.");
-          form.reset();
+          setStatus("تعذر إرسال الطلب حاليًا. يرجى المحاولة لاحقًا أو استخدام صفحة التواصل.");
           return;
         }
 
