@@ -476,12 +476,12 @@
             <p class="fr-form-status" id="frConsultationFormStatus" role="status" aria-live="polite" tabindex="-1"></p>
 
             <div class="fr-form-actions">
-              <button class="btn btn-primary" type="submit">Préparer la demande</button>
+              <button class="btn btn-primary" type="submit">Envoyer la demande</button>
               <a class="btn btn-secondary" href="../contact.html">Aller à la page Contact</a>
             </div>
           </form>
         </div>
-        <p class="fr-privacy-note">Les informations saisies seront utilisées uniquement pour analyser votre demande et vous répondre lorsque l'envoi automatique sera activé.</p>
+        <p class="fr-privacy-note">Les informations saisies seront utilisées uniquement pour analyser votre demande et vous répondre.</p>
       </div>
     </section>
   </main>
@@ -521,8 +521,28 @@
         });
       }
 
+      // Only use existing, localized request-type options.
+      var requestTypeOptions = {
+        consultation: "Consultation en management",
+        training: "Formation",
+        "strategic-planning": "Planification stratégique",
+        feasibility: "Étude de faisabilité",
+        "iso-quality": "ISO, qualité et systèmes de management",
+        risk: "Gestion des risques",
+        sop: "SOP et manuels opérationnels",
+        "project-management": "Gestion de projet",
+        partnership: "Demande institutionnelle ou partenariat",
+        other: "Autre demande"
+      };
+      var requestedType = new URLSearchParams(window.location.search).get("request_type");
+
+      if (requestedType && Object.prototype.hasOwnProperty.call(requestTypeOptions, requestedType)) {
+        form.elements.requestType.value = requestTypeOptions[requestedType];
+      }
+
       form.addEventListener("submit", async function (event) {
         event.preventDefault();
+        if (submitButton.disabled) return;
 
         if (!form.checkValidity()) {
           form.reportValidity();

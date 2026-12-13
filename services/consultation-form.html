@@ -295,7 +295,7 @@
             <p class="form-status" id="consultationFormStatus" role="status" aria-live="polite" tabindex="-1"></p>
 
             <div class="form-actions">
-              <button class="btn btn-primary" type="submit">تجهيز الطلب</button>
+              <button class="btn btn-primary" type="submit">إرسال الطلب</button>
               <a class="btn btn-secondary" href="../contact.html">التواصل عبر صفحة التواصل</a>
             </div>
           </form>
@@ -363,6 +363,7 @@
 
       form.addEventListener("submit", async function (event) {
         event.preventDefault();
+        if (submitButton.disabled) return;
 
         if (!form.checkValidity()) {
           form.reportValidity();
