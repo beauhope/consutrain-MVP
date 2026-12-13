@@ -1074,17 +1074,3 @@ function ensureSitePwaRuntime() {
 }
 
 ensureSitePwaRuntime();
-
-// CT-08: render the account entry only after the identity frame verifies its session.
-window.addEventListener("message", event => {
-  if (event.origin !== "https://identity.consutrain.com") return;
-  const frame = document.querySelector("#header-placeholder .ct08-account-entry iframe");
-  const link = document.querySelector("#header-placeholder .ct08-account-nav");
-  if (!frame || !link || event.source !== frame.contentWindow) return;
-  const data = event.data;
-  if (!data || data.type !== "ct08-account-state-v1" || !["in", "out", "unknown"].includes(data.state)) return;
-  const connected = data.state === "in";
-  link.hidden = !connected;
-  link.style.display = connected ? "" : "none";
-  frame.contentWindow.postMessage({type:"ct08-account-nav-ack-v1"}, event.origin);
-});
