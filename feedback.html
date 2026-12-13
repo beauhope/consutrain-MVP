@@ -250,6 +250,7 @@
 
       form.addEventListener("submit", async function (event) {
         event.preventDefault();
+        if (submitButton.disabled) return;
 
         if (!form.checkValidity()) {
           form.reportValidity();
