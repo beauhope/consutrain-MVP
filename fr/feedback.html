@@ -242,7 +242,7 @@
             </p>
           </div>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="services/consultation-form.html">Demander une consultation</a>
+            <a class="btn btn-primary" href="services/consultation-form.html?request_type=consultation#frInternalConsultationForm">Demander une consultation</a>
             <a class="btn btn-secondary" href="tools.html">Voir les outils</a>
             <a class="btn btn-secondary" href="resources/index.html">Voir les ressources</a>
           </div>
@@ -354,6 +354,7 @@
 
       form.addEventListener("submit", async function (event) {
         event.preventDefault();
+        if (submitButton.disabled) return;
 
         if (!form.checkValidity()) {
           form.reportValidity();
