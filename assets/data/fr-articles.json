@@ -1,6 +1,32 @@
 {
   "articles": [
     {
+      "id": "firstrun",
+      "content_type": "article",
+      "contentType": "tech-radar",
+      "language": "fr",
+      "title": "L'audit automatisé de l'onboarding : vers une expérience collaborateur augmentée par l'IA",
+      "excerpt": "Cet article explore comment l'intelligence artificielle, à travers l'audit des processus d'onboarding, peut optimiser l'efficacité des RH. Nous analysons l'usage de ces outils pour améliorer l'expérience des nouvelles recrues, tout en soulignant l'importance cruciale de la supervision humaine et de la gouvernance pour un intégration réussie.",
+      "date": "2026-12-13",
+      "category": "Intelligence artificielle et management",
+      "tags": [
+        "Radar technologique",
+        "Intelligence artificielle et management",
+        "Automatisation",
+        "Gouvernance",
+        "Supervision humaine"
+      ],
+      "url": "firstrun.html",
+      "image_url": "../../assets/images/articles/firstrun.jpg",
+      "card_image_url": "../../assets/images/articles/firstrun.jpg",
+      "image_alt": "Illustration de l’article ConsuTrain consacré à L'audit automatisé de l'onboarding : vers une expérience collaborateur augmentée par l'IA",
+      "related_terms": [
+        "Automatisation",
+        "Gouvernance",
+        "Supervision humaine"
+      ]
+    },
+    {
       "id": "the-best-ai-productivity-tools-in-2027",
       "content_type": "article",
       "contentType": "tech-radar",
