@@ -12,3 +12,5 @@ body.sef-page .sef-flow>span:not(:last-child)::after{content:"↓";position:abso
 body.sef-page .sef-flow>span a.sef-term-link{color:#fff!important;text-decoration:underline!important;text-align:center!important}
 body.sef-page .sef-flow>span a.sef-term-link:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media(max-width:480px){body.sef-page .sef-flow{padding:0 4px;gap:22px}body.sef-page .sef-flow>span{padding:12px 10px;font-size:1rem}}
+
+.sef-term-card a.sef-glossary-link{display:inline-flex;align-items:center;padding:10px 14px;margin:4px;color:#1759a5;background:#eaf2fc;border:1px solid #a7c4e8;border-radius:8px;font-weight:600;text-decoration:underline;text-underline-offset:3px;line-height:1.5}.sef-term-card a.sef-glossary-link:hover{background:#dceafb;color:#123f79}.sef-term-card a.sef-glossary-link:focus-visible{outline:3px solid #1759a5;outline-offset:3px}
