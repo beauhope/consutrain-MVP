@@ -8,8 +8,8 @@
   - إظهار صفحة fallback عند تعذر تحميل الصفحات
   =========================================================
 */
-const STATIC_CACHE = "consutrain-v20261216-sef-s08-v1";
-const RUNTIME_CACHE = "consutrain-runtime-v20261216-sef-s08-v1";
+const STATIC_CACHE = "consutrain-v20261216-sef-boundary1";
+const RUNTIME_CACHE = "consutrain-runtime-v20261216-sef-boundary1";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -135,7 +135,7 @@ function shouldUseNetworkFirstForUiAsset(url) {
   return (
     path.includes("/pagefind/") ||
     path.endsWith("/assets/js/sef-learning.js") ||
-    path.endsWith("/assets/js/sef-terms.js") ||
+    path.endsWith("/assets/js/sef-terms.js?v=20261216-boundary1") ||
     path.endsWith("/assets/js/site-search.js") ||
     path.endsWith("/assets/css/site-search.css") ||
     path.includes("/partials/") ||
