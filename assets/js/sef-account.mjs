@@ -397,7 +397,23 @@ export function mount(loadDevice=device,bridge=null){
     if(final && r.passed && r.certificateEligible)button(t('مراجعة الاسم','Vérifier le nom'),confirmName)
   }
   function statusButton(){
-    button(t('حالة الشهادة','Suivi du certificat'),async()=>status(await sef('certificate/status')))
+    button(t('حالة الشهادة','Suivi du certificat'),async()=>{
+      const p=await stageCall('progress',{})
+      if(!eligible(p)){
+        clear()
+        add(body,'p',t('يجب اجتياز اختبارات المراحل العشرين والاختبار النهائي للحصول على الشهادة.','Vous devez réussir les évaluations des 20 étapes ainsi que l’examen final pour obtenir votre certificat.'))
+        back()
+        return
+      }
+      const r=await sef('certificate/status')
+      if(r.state==='absent'){
+        clear()
+        add(body,'p',t('يجب اجتياز الاختبار النهائي ثم طلب الشهادة. إذا كنت قد اجتزته، تحقق من نتيجته واطلب الشهادة.','Vous devez réussir l’examen final puis demander votre certificat. Si vous l’avez déjà réussi, consultez votre résultat et demandez le certificat.'))
+        back()
+        return
+      }
+      status(r)
+    })
   }
   function status(r){
     clear()
