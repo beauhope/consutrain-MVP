@@ -425,6 +425,20 @@ function setActiveNavLink() {
   mainLinks.forEach((link) => link.classList.remove("is-active"));
   submenuLinks.forEach((link) => link.classList.remove("is-active-sub"));
 
+  // SEF: exact localized route before generic matching.
+  const sefPath = path.replace(/\/index\.html$/, "/").replace(/\/$/, "");
+  if (sefPath === "/learn/startup-engineering" ||
+      sefPath === "/fr/learn/startup-engineering") {
+    mainLinks.forEach((link) => {
+      const target = new URL(link.href, window.location.href)
+        .pathname.toLowerCase()
+        .replace(/\/index\.html$/, "/")
+        .replace(/\/$/, "");
+      if (target === sefPath) link.classList.add("is-active");
+    });
+    return;
+  }
+
   // AFL overview: exact localized route, before generic index matching.
   const aflPath = path.replace(/\/index\.html$/, "/").replace(/\/$/, "");
   if (aflPath === "/accounting" || aflPath === "/fr/accounting") {

@@ -8,8 +8,8 @@
   - إظهار صفحة fallback عند تعذر تحميل الصفحات
   =========================================================
 */
-const STATIC_CACHE = "consutrain-v20261216-sef-s09-qa1";
-const RUNTIME_CACHE = "consutrain-runtime-v20261216-sef-s09-qa1";
+const STATIC_CACHE = "consutrain-v20261224-sef-prod03-dual01";
+const RUNTIME_CACHE = "consutrain-runtime-v20261224-sef-prod03-dual01";
 const PRECACHE_URLS = [
   "./",
   "./index.html",

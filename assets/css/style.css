@@ -11452,3 +11452,52 @@ body.subscriber-modal-open{
 
 }
 
+
+
+/* SEF-PROD-03: approved dual-row navigation */
+.site-header--dual .header-account-link {
+  display:inline-flex; align-items:center; justify-content:center;
+  white-space:nowrap; font-size:14px; font-weight:600; color:var(--primary);
+  text-decoration:none; padding:7px 9px; border:1px solid var(--border);
+  border-radius:999px; background:rgba(255,255,255,.95);
+}
+.site-header--dual .header-account-link:hover,
+.site-header--dual .header-account-link:focus-visible { color:var(--gold-2); }
+html[lang="fr"] .site-header--dual { direction:ltr; }
+@media (min-width:901px) {
+  #header-placeholder .site-header--dual .header-wrap {
+    display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center;
+    width:100%; max-width:1600px; box-sizing:border-box; padding:0 16px; gap:12px;
+    min-height:76px;
+  }
+  .site-header--dual .brand-cluster { gap:6px; }
+  .site-header--dual .brand-logo { width:clamp(120px,11vw,180px); height:auto; }
+  #header-placeholder .site-header--dual .main-nav {
+    display:flex; flex-direction:column; align-items:stretch; min-width:0; gap:0;
+  }
+  .site-header--dual .header-nav-row {
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
+    gap:2px 12px; padding:5px 8px; min-width:0;
+  }
+  .site-header--dual .header-nav-row--institutional { background:rgba(255,255,255,.95); }
+  .site-header--dual .header-nav-row--learning { background:rgba(15,39,71,.06); border-radius:8px; }
+  #header-placeholder .site-header--dual .main-nav .nav-link {
+    font-size:14px; font-weight:500; line-height:1.4; padding:8px 3px; white-space:nowrap;
+  }
+  .site-header--dual .header-nav-row .nav-item { gap:0; }
+  .site-header--dual .submenu { inset-inline-start:0; inset-inline-end:auto; right:auto; left:auto; }
+  .site-header--dual .header-nav-row > .nav-item:nth-last-child(-n+2) .submenu {
+    inset-inline-start:auto; inset-inline-end:0;
+  }
+}
+@media (max-width:900px) {
+  #header-placeholder .site-header--dual .header-wrap { gap:6px; }
+  .site-header--dual .brand-cluster { gap:5px; min-width:0; flex-shrink:1; }
+  .site-header--dual .brand { min-width:0; flex-shrink:1; }
+  .site-header--dual .brand-logo { width:clamp(90px,29vw,160px); max-width:100%; height:auto; }
+  .site-header--dual .header-account-link { font-size:12px; padding:6px; }
+  .site-header--dual .language-badge { min-width:30px; padding:0 6px; }
+  .site-header--dual .nav-toggle { flex-shrink:0; }
+  .site-header--dual .header-nav-row { display:flex; flex-direction:column; gap:6px; min-width:0; }
+  .site-header--dual .header-nav-row--learning { background:rgba(15,39,71,.06); padding:6px; border-radius:12px; }
+}

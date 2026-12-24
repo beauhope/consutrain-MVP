@@ -11,153 +11,105 @@
   الروابط تستعمل __ROOT__ ليتم استبدالها لاحقًا عبر includes.js
   =========================================================
 -->
-<header class="site-header">
-  <div class="container header-wrap">
-    <!-- الشعار الرئيسي للمنصة -->
-    <div class="brand-cluster">
-      <a href="__ROOT__/index.html" class="brand brand--image" aria-label="العودة إلى الصفحة الرئيسية">
-        <img
-          src="__ROOT__/assets/images/consutrain-logo-horizontal.png"
-          alt="ConsuTrain"
-          class="brand-logo"
-          width="220"
-          height="60"
-        />
-      </a>
-      <a class="language-badge" href="__ROOT__/fr/index.html" lang="fr" dir="ltr" title="Passer au français" aria-label="Passer au français">FR</a>
-    </div>
-
-    <!-- زر فتح القائمة في الهاتف -->
-    <button
-      class="nav-toggle"
-      id="navToggle"
-      type="button"
-      aria-label="فتح القائمة"
-      aria-expanded="false"
-      aria-controls="mainNav"
-    >☰</button>
-
-    <!--
+<header class="site-header site-header--dual">
+<div class="container header-wrap">
+<!-- الشعار الرئيسي للمنصة -->
+<div class="brand-cluster">
+<a aria-label="العودة إلى الصفحة الرئيسية" class="brand brand--image" href="__ROOT__/index.html">
+<img alt="ConsuTrain" class="brand-logo" height="60" src="__ROOT__/assets/images/consutrain-logo-horizontal.png" width="220"/>
+</a>
+<a aria-label="Passer au français" class="language-badge" dir="ltr" href="__ROOT__/fr/index.html" lang="fr" title="Passer au français">FR</a>
+<a class="ct08-account-link header-account-link" href="https://identity.consutrain.com/account/">حسابي</a></div>
+<!-- زر فتح القائمة في الهاتف -->
+<button aria-controls="mainNav" aria-expanded="false" aria-label="فتح القائمة" class="nav-toggle" id="navToggle" type="button">☰</button>
+<!--
       القائمة الرئيسية:
       - desktop: dropdown menus
       - mobile: accordion groups
     -->
-    <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي">
-      <a class="nav-link nav-link--single" href="__ROOT__/index.html">الرئيسية</a>
-      <a class="nav-link nav-link--single" href="__ROOT__/start-here.html">ابدأ من هنا</a>
-      <a class="nav-link nav-link--single" href="__ROOT__/accounting/" aria-label="AFL — مختبر المحاسبة والمالية">AFL</a>
-      <a class="nav-link nav-link--single" href="__ROOT__/career/" aria-label="الموجّه الذكي للمسار المهني (CCN)">المسار المهني</a>
-      <a class="nav-link nav-link--single" href="__ROOT__/learn/startup-engineering/" aria-label="SEF — هندسة الشركات الناشئة، قيد التطوير">SEF</a>
-
-      <div class="nav-item has-submenu">
-        <a class="nav-link nav-link--parent" href="__ROOT__/learn.html">التعلّم</a>
-        <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="فتح قائمة التعلّم الفرعية">
-          <span>▾</span>
-        </button>
-        <div class="submenu" aria-label="روابط التعلّم">
-          <a href="__ROOT__/learn.html">نظرة عامة</a>
-          <a href="__ROOT__/learn/learning-paths.html">المسارات التعليمية</a>
-          <a href="__ROOT__/learn/articles.html">مكتبة المعرفة</a>
-          <a href="__ROOT__/learn/free-certificate-training.html">تدريبات مجانية بشهادات إتمام</a>
-          <a href="__ROOT__/learn/management-tech-radar.html">رادار أدوات الإدارة الرقمية</a>
-          <a href="__ROOT__/learn/glossary.html">المصطلحات الإدارية</a>
+<nav aria-label="التنقل الرئيسي" class="main-nav" id="mainNav"><div class="header-nav-row header-nav-row--institutional"><a class="nav-link nav-link--single" href="__ROOT__/index.html">الرئيسية</a><a class="nav-link nav-link--single" href="__ROOT__/start-here.html">ابدأ من هنا</a><div class="nav-item has-submenu nav-item--small">
+<a class="nav-link nav-link--parent" href="__ROOT__/about.html">حول المنصة</a>
+<button aria-expanded="false" aria-label="فتح قائمة حول المنصة الفرعية" class="submenu-toggle" type="button">
+<span>▾</span>
+</button>
+<div aria-label="روابط حول المنصة" class="submenu">
+<a href="__ROOT__/about.html">من نحن</a>
+<a href="__ROOT__/consutrain-guide.html">دليل ConsuTrain للخدمات والموارد</a>
+<a href="__ROOT__/expert.html">الخبراء</a>
 </div>
-      </div>
-
-      <div class="nav-item has-submenu">
-        <a class="nav-link nav-link--parent" href="__ROOT__/courses/index.html">الدورات</a>
-        <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="فتح قائمة الدورات الفرعية">
-          <span>▾</span>
-        </button>
-        <div class="submenu" aria-label="روابط الدورات">
-          <a href="__ROOT__/courses/index.html">نظرة عامة</a>
-          <a href="__ROOT__/courses/index.html#available-courses">الدورات المتوفرة</a>
-           <a href="__ROOT__/courses/practical-workshops/">الورش التطبيقة </a>
-          <a href="__ROOT__/quote-request.html?type=training&item=custom-training&source=main-navigation#quote-request-form">اطلب دورة متخصصة</a>
-        </div>
-      </div>
-
-      <div class="nav-item has-submenu">
-        <a class="nav-link nav-link--parent" href="__ROOT__/tools.html">الأدوات المجانية</a>
-        <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="فتح قائمة الأدوات المجانية الفرعية">
-          <span>▾</span>
-        </button>
-        <div class="submenu" aria-label="روابط الأدوات المجانية">
-          <a href="__ROOT__/tools.html">نظرة عامة</a>
-          <a href="__ROOT__/tools.html#available-tools">الأدوات المتوفرة</a>
-          <a href="__ROOT__/feedback.html">اقترح أداة جديدة</a>
-        </div>
-      </div>
-
-      <div class="nav-item has-submenu">
-        <a class="nav-link nav-link--parent" href="__ROOT__/resources/index.html">القوالب المجانية</a>
-        <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="فتح قائمة القوالب المجانية الفرعية">
-          <span>▾</span>
-        </button>
-        <div class="submenu" aria-label="روابط القوالب المجانية">
-          <a href="__ROOT__/resources/index.html">نظرة عامة</a>
-          <a href="__ROOT__/resources/index.html#suggested-resources">الموارد المقترحة</a>
-          <a href="__ROOT__/resources/index.html#resourcesLibrary">كل القوالب والموارد</a>
-          <a href="__ROOT__/resources/index.html#resources-tools">ابحث عن قالب</a>
-          <a href="__ROOT__/feedback.html">اقترح قالبًا جديدًا</a>
-        </div>
-      </div>
-
-      <div class="nav-item has-submenu">
-        <a class="nav-link nav-link--parent" href="__ROOT__/services.html">الخدمات</a>
-        <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="فتح قائمة الخدمات الفرعية">
-          <span>▾</span>
-        </button>
-        <div class="submenu" aria-label="روابط الخدمات">
-          <a href="__ROOT__/services.html">نظرة عامة</a>
-          <a href="__ROOT__/services.html#available-services">الخدمات المتوفرة</a>
-          <a href="__ROOT__/services/consultation-form.html?request_type=consultation#consultation-request-form">اطلب خدمة أو استشارة</a>
-        </div>
-      </div>
-
-      <div class="nav-item has-submenu nav-item--small">
-        <a class="nav-link nav-link--parent" href="__ROOT__/about.html">حول المنصة</a>
-        <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="فتح قائمة حول المنصة الفرعية">
-          <span>▾</span>
-        </button>
-        <div class="submenu" aria-label="روابط حول المنصة">
-          <a href="__ROOT__/about.html">من نحن</a>
-          
-          <a href="__ROOT__/consutrain-guide.html">دليل ConsuTrain للخدمات والموارد</a>
-          <a href="__ROOT__/expert.html">الخبراء</a>
-        </div>
-      </div>
-
-      <div class="nav-item has-submenu nav-item--small">
-        <a class="nav-link nav-link--parent" href="__ROOT__/contact.html">تواصل معنا</a>
-        <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="فتح قائمة التواصل الفرعية">
-          <span>▾</span>
-        </button>
-        <div class="submenu" aria-label="روابط التواصل">
-          <a href="__ROOT__/contact.html">اتصل بنا</a>
-          <a href="__ROOT__/feedback.html" class="submenu-highlight">شاركنا رأيك</a>
-                 </div>
-      </div>
-
-      <a class="nav-link nav-link--single ct08-account-link" href="https://identity.consutrain.com/account/">حسابي</a>
-    </nav>
-  </div>
+</div><div class="nav-item has-submenu">
+<a class="nav-link nav-link--parent" href="__ROOT__/services.html">الخدمات</a>
+<button aria-expanded="false" aria-label="فتح قائمة الخدمات الفرعية" class="submenu-toggle" type="button">
+<span>▾</span>
+</button>
+<div aria-label="روابط الخدمات" class="submenu">
+<a href="__ROOT__/services.html">نظرة عامة</a>
+<a href="__ROOT__/services.html#available-services">الخدمات المتوفرة</a>
+<a href="__ROOT__/services/consultation-form.html?request_type=consultation#consultation-request-form">اطلب خدمة أو استشارة</a>
+</div>
+</div><div class="nav-item has-submenu nav-item--small">
+<a class="nav-link nav-link--parent" href="__ROOT__/contact.html">تواصل معنا</a>
+<button aria-expanded="false" aria-label="فتح قائمة التواصل الفرعية" class="submenu-toggle" type="button">
+<span>▾</span>
+</button>
+<div aria-label="روابط التواصل" class="submenu">
+<a href="__ROOT__/contact.html">اتصل بنا</a>
+<a class="submenu-highlight" href="__ROOT__/feedback.html">شاركنا رأيك</a>
+</div>
+</div></div><div class="header-nav-row header-nav-row--learning"><div class="nav-item has-submenu">
+<a class="nav-link nav-link--parent" href="__ROOT__/learn.html">التعلّم</a>
+<button aria-expanded="false" aria-label="فتح قائمة التعلّم الفرعية" class="submenu-toggle" type="button">
+<span>▾</span>
+</button>
+<div aria-label="روابط التعلّم" class="submenu">
+<a href="__ROOT__/learn.html">نظرة عامة</a>
+<a href="__ROOT__/learn/learning-paths.html">المسارات التعليمية</a>
+<a href="__ROOT__/learn/articles.html">مكتبة المعرفة</a>
+<a href="__ROOT__/learn/free-certificate-training.html">تدريبات مجانية بشهادات إتمام</a>
+<a href="__ROOT__/learn/management-tech-radar.html">رادار أدوات الإدارة الرقمية</a>
+<a href="__ROOT__/learn/glossary.html">المصطلحات الإدارية</a>
+</div>
+</div><div class="nav-item has-submenu">
+<a class="nav-link nav-link--parent" href="__ROOT__/courses/index.html">الدورات</a>
+<button aria-expanded="false" aria-label="فتح قائمة الدورات الفرعية" class="submenu-toggle" type="button">
+<span>▾</span>
+</button>
+<div aria-label="روابط الدورات" class="submenu">
+<a href="__ROOT__/courses/index.html">نظرة عامة</a>
+<a href="__ROOT__/courses/index.html#available-courses">الدورات المتوفرة</a>
+<a href="__ROOT__/courses/practical-workshops/">الورش التطبيقة </a>
+<a href="__ROOT__/quote-request.html?type=training&amp;item=custom-training&amp;source=main-navigation#quote-request-form">اطلب دورة متخصصة</a>
+</div>
+</div><a aria-label="هندسة الشركات الناشئة" class="nav-link nav-link--single" href="__ROOT__/learn/startup-engineering/">هندسة الشركات الناشئة</a><a aria-label="AFL — مختبر المحاسبة والمالية" class="nav-link nav-link--single" href="__ROOT__/accounting/">AFL</a><a aria-label="الموجّه الذكي للمسار المهني (CCN)" class="nav-link nav-link--single" href="__ROOT__/career/">المسار المهني</a><div class="nav-item has-submenu">
+<a class="nav-link nav-link--parent" href="__ROOT__/tools.html">الأدوات المجانية</a>
+<button aria-expanded="false" aria-label="فتح قائمة الأدوات المجانية الفرعية" class="submenu-toggle" type="button">
+<span>▾</span>
+</button>
+<div aria-label="روابط الأدوات المجانية" class="submenu">
+<a href="__ROOT__/tools.html">نظرة عامة</a>
+<a href="__ROOT__/tools.html#available-tools">الأدوات المتوفرة</a>
+<a href="__ROOT__/feedback.html">اقترح أداة جديدة</a>
+</div>
+</div><div class="nav-item has-submenu">
+<a class="nav-link nav-link--parent" href="__ROOT__/resources/index.html">القوالب المجانية</a>
+<button aria-expanded="false" aria-label="فتح قائمة القوالب المجانية الفرعية" class="submenu-toggle" type="button">
+<span>▾</span>
+</button>
+<div aria-label="روابط القوالب المجانية" class="submenu">
+<a href="__ROOT__/resources/index.html">نظرة عامة</a>
+<a href="__ROOT__/resources/index.html#suggested-resources">الموارد المقترحة</a>
+<a href="__ROOT__/resources/index.html#resourcesLibrary">كل القوالب والموارد</a>
+<a href="__ROOT__/resources/index.html#resources-tools">ابحث عن قالب</a>
+<a href="__ROOT__/feedback.html">اقترح قالبًا جديدًا</a>
+</div>
+</div></div></nav>
+</div>
 </header>
 <div class="subscriber-global-entry" data-subscriber-global-entry="true">
-  <div class="container">
-    <button
-      class="subscriber-global-trigger"
-      style="background:var(--gold);color:var(--primary);font-size:.70rem;font-weight:400;min-height:32px;padding:5px 10px;border:0;border-radius:999px;box-shadow:0 2px 6px rgba(15,39,71,.05);"
-      type="button"
-      data-subscriber-open
-      onclick="(function(btn){if(window.ConsuTrainSubscriber&&window.ConsuTrainSubscriber.open){window.ConsuTrainSubscriber.open(btn);return;}var s=document.getElementById('consutrain-subscriber-runtime-fallback');if(!s){s=document.createElement('script');s.id='consutrain-subscriber-runtime-fallback';s.src='__ROOT__/assets/js/subscriber-capture.js?v=20260923_global_subscriber_v13_inline_cta';document.body.appendChild(s);}s.addEventListener('load',function(){if(window.ConsuTrainSubscriber&&window.ConsuTrainSubscriber.open){window.ConsuTrainSubscriber.open(btn);}},{once:true});})(this)"
-      aria-haspopup="dialog"
-      aria-controls="subscriberGlobalModal"
-      dir="rtl"
-    >
-      <span class="subscriber-global-trigger__icon" style="background:transparent;color:var(--primary);width:22px;height:22px;font-size:.76rem;" aria-hidden="true">✉</span>
-      <span>أرسل لي ما يستحق المتابعة</span>
-    </button>
-  </div>
+<div class="container">
+<button aria-controls="subscriberGlobalModal" aria-haspopup="dialog" class="subscriber-global-trigger" data-subscriber-open="" dir="rtl" onclick="(function(btn){if(window.ConsuTrainSubscriber&amp;&amp;window.ConsuTrainSubscriber.open){window.ConsuTrainSubscriber.open(btn);return;}var s=document.getElementById('consutrain-subscriber-runtime-fallback');if(!s){s=document.createElement('script');s.id='consutrain-subscriber-runtime-fallback';s.src='__ROOT__/assets/js/subscriber-capture.js?v=20260923_global_subscriber_v13_inline_cta';document.body.appendChild(s);}s.addEventListener('load',function(){if(window.ConsuTrainSubscriber&amp;&amp;window.ConsuTrainSubscriber.open){window.ConsuTrainSubscriber.open(btn);}},{once:true});})(this)" style="background:var(--gold);color:var(--primary);font-size:.70rem;font-weight:400;min-height:32px;padding:5px 10px;border:0;border-radius:999px;box-shadow:0 2px 6px rgba(15,39,71,.05);" type="button">
+<span aria-hidden="true" class="subscriber-global-trigger__icon" style="background:transparent;color:var(--primary);width:22px;height:22px;font-size:.76rem;">✉</span>
+<span>أرسل لي ما يستحق المتابعة</span>
+</button>
 </div>
-
+</div>
