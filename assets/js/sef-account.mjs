@@ -19,6 +19,17 @@ export async function recover(binding,status){
   if(r.state==='submitted'&&r.passed===true&&r.certificateEligible===true)return ref
   forget()
 }
+// Server-backed recovery works across devices, even when sessionStorage is unavailable.
+export async function recoverPassed(call){
+  const r=await call('final/recover',{})
+  if(r?.state==='absent'&&Object.keys(r).length===1)return null
+  if(!r||Object.keys(r).length!==8||r.state!=='submitted'||r.passed!==true||
+    r.certificateEligible!==true||!Number.isInteger(r.score)||r.score<23||r.score>30||
+    r.total!==30||r.version!=='0.2'||!['ar','fr'].includes(r.language)||
+    typeof r.attemptId!=='string'||!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(r.attemptId))throw Error('invalid_recovery')
+  return {ref:{attemptId:r.attemptId,language:r.language,version:r.version},
+    result:{state:'submitted',score:r.score,total:r.total,passed:true,certificateEligible:true}}
+}
 export function previewAllowed(loc,lang){
   return ['https://consutrain.com','https://www.consutrain.com'].includes(loc.origin) && ['ar','fr'].includes(lang) &&
     ['','index.html'].some(end=>loc.pathname===(lang==='fr'?'/fr':'')+'/learn/startup-engineering/'+end)
@@ -327,23 +338,32 @@ export function mount(loadDevice=device,bridge=null){
     }
 
 
-    if(eligible(p)&&!ref){
-      try{ref=await currentRequest(recover(key.binding,d=>sef('final/status',d)))}
-      catch(e){
-        if(e.message==='session'||e.message==='stale')throw e
-        if(e.message==='attempt_rejected')forget()
-        add(body,'p',t('تعذر التحقق من المحاولة السابقة','Vérification de la tentative précédente indisponible'))
+    let recovered=null, recoveryReady=false
+    if(eligible(p)){
+      try{
+        recovered=await currentRequest(recoverPassed(sef))
+        recoveryReady=true
+        if(recovered)ref=recovered.ref
+      }catch(e){
+        if(['session','stale','unauthenticated','sef_access_unavailable'].includes(e.message))throw e
+        ref=null
+        add(body,'p',t('تعذر استرجاع نتيجة النهائي. أعد المحاولة دون بدء اختبار جديد.','Résultat du final indisponible. Réessayez sans démarrer une nouvelle tentative.'))
+        button(t('إعادة التحقق','Réessayer la vérification'),home)
       }
-    }
+    }else ref=null
     add(body,'p',t('النهائي بعد اجتياز 20 مرحلة · ساعة · خمس محاولات شاملة المنتهية عبر اللغتين','Final après 20 étapes validées · 1 heure · 5 tentatives, expirations comprises, toutes langues confondues'))
-    if(eligible(p))button(t('بدء أو استئناف النهائي ','Commencer ou reprendre le final ')+'23/30',async()=>{
+    if(eligible(p)&&recoveryReady&&!recovered)button(t('بدء أو استئناف النهائي ','Commencer ou reprendre le final ')+'23/30',async()=>{
       const {attemptId,version,expiresAt}=await sef('final/issue',{language})
       ref={attemptId,version,language}
       const items=[]
       for(let page=1;page<=6;page++)items.push(...(await sef('final/questions',{...ref,page})).items)
       exam(items,ref,expiresAt)
     })
-    if(ref)button(t('نتيجة النهائي','Résultat du final'),async()=>result(await sef('final/status',ref),true))
+    if(recovered){
+      add(body,'p',(t('ناجح','Réussi'))+' · '+recovered.result.score+'/'+recovered.result.total)
+      button(t('نتيجة النهائي','Résultat du final'),async()=>result(await sef('final/status',ref),true))
+      button(t('مراجعة الاسم','Vérifier le nom'),confirmName)
+    }else if(ref&&recoveryReady)button(t('نتيجة النهائي','Résultat du final'),async()=>result(await sef('final/status',ref),true))
     statusButton()
   }
   function exam(items,attempt,expiry){
