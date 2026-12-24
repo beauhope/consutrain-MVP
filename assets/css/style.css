@@ -11490,14 +11490,3 @@ html[lang="fr"] .site-header--dual { direction:ltr; }
     inset-inline-start:auto; inset-inline-end:0;
   }
 }
-@media (max-width:900px) {
-  #header-placeholder .site-header--dual .header-wrap { gap:6px; }
-  .site-header--dual .brand-cluster { gap:5px; min-width:0; flex-shrink:1; }
-  .site-header--dual .brand { min-width:0; flex-shrink:1; }
-  .site-header--dual .brand-logo { width:clamp(90px,29vw,160px); max-width:100%; height:auto; }
-  .site-header--dual .header-account-link { font-size:12px; padding:6px; }
-  .site-header--dual .language-badge { min-width:30px; padding:0 6px; }
-  .site-header--dual .nav-toggle { flex-shrink:0; }
-  .site-header--dual .header-nav-row { display:flex; flex-direction:column; gap:6px; min-width:0; }
-  .site-header--dual .header-nav-row--learning { background:rgba(15,39,71,.06); padding:6px; border-radius:12px; }
-}

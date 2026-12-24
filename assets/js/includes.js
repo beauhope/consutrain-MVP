@@ -179,7 +179,7 @@ async function loadPartial(selector, filePath) {
   if (!target) return;
 
   try {
-    const version = "v=20260509_header_courses_index_fix";
+    const version = "v=20261224_responsive04";
     const separator = filePath.includes("?") ? "&" : "?";
     const cacheSafePath = `${filePath}${separator}${version}`;
 
@@ -252,9 +252,42 @@ function initHeaderNavigation() {
   if (!toggle || !nav || !header) return;
 
   const MOBILE_BREAKPOINT = 900;
+  // Restore the original mobile DOM order without cloning links or listeners.
+  const rows = Array.from(nav.querySelectorAll(":scope > .header-nav-row"));
+  const cluster = header.querySelector(".brand-cluster");
+  const account = cluster && cluster.querySelector(".header-account-link");
+  const desktopGroups = rows.map(row => Array.from(row.children));
+  const mobileOrder = {"ar": ["/index.html", "/start-here.html", "/accounting/", "/career/", "/learn/startup-engineering/", "/learn.html", "/courses/index.html", "/tools.html", "/resources/index.html", "/services.html", "/about.html", "/contact.html", "https://identity.consutrain.com/account/"], "fr": ["/fr/index.html", "/fr/start-here.html", "/fr/accounting/", "/fr/career/", "/fr/learn/startup-engineering/", "/fr/services.html", "/fr/resources/index.html", "/fr/tools.html", "/fr/courses/index.html", "/fr/learn.html", "/fr/about.html", "/fr/contact.html", "/fr/quote-request.html?type=quote&item=professional-service&source=main-navigation#quote-request-form", "https://identity.consutrain.com/fr/account/"]};
+  let mobileLayout = null;
+  function syncHeaderLayout() {
+    if (!rows.length || !account) return;
+    const mobile = window.innerWidth <= MOBILE_BREAKPOINT;
+    if (mobile === mobileLayout) return;
+    mobileLayout = mobile;
+    if (mobile) {
+      const nodes = desktopGroups.flat().concat(account);
+      const key = node => new URL((node.matches("a") ? node : node.querySelector("a")).href, location.href).pathname;
+      const order = mobileOrder[isFrenchPage() ? "fr" : "ar"].map(x => new URL(x, location.origin).pathname);
+      nodes.sort((a,b) => order.indexOf(key(a)) - order.indexOf(key(b)));
+      rows.forEach(row => row.remove());
+      account.classList.remove("header-account-link");
+      account.classList.add("nav-link", "nav-link--single");
+      nodes.forEach(node => nav.appendChild(node));
+      header.classList.remove("site-header--dual");
+    } else {
+      account.classList.remove("nav-link", "nav-link--single");
+      account.classList.add("header-account-link");
+      cluster.appendChild(account);
+      rows.forEach((row,i) => { desktopGroups[i].forEach(node => row.appendChild(node)); nav.appendChild(row); });
+      header.classList.add("site-header--dual");
+    }
+  }
+  syncHeaderLayout();
+
   const submenuToggles = document.querySelectorAll(".submenu-toggle");
   const submenuParents = document.querySelectorAll(".has-submenu");
-  const navLinks = nav.querySelectorAll("a");
+  const navLinks = Array.from(nav.querySelectorAll("a"));
+  if (account && !navLinks.includes(account)) navLinks.push(account);
   const menuLabels = isFrenchPage()
     ? { open: "Ouvrir le menu", close: "Fermer le menu" }
     : { open: "فتح القائمة", close: "إغلاق القائمة" };
@@ -393,6 +426,7 @@ function initHeaderNavigation() {
   });
 
   window.addEventListener("resize", () => {
+    syncHeaderLayout();
     if (!isMobileView()) {
       closeMobileNav();
     }
@@ -415,108 +449,26 @@ function initHeaderNavigation() {
   ---------------------------------------------------------
 */
 function setActiveNavLink() {
-  const path = window.location.pathname.toLowerCase();
-
-  const mainLinks = document.querySelectorAll(".main-nav .nav-link");
-  const submenuLinks = document.querySelectorAll(".submenu a");
-
-  if (!mainLinks.length) return;
-
-  mainLinks.forEach((link) => link.classList.remove("is-active"));
-  submenuLinks.forEach((link) => link.classList.remove("is-active-sub"));
-
-  // SEF: exact localized route before generic matching.
-  const sefPath = path.replace(/\/index\.html$/, "/").replace(/\/$/, "");
-  if (sefPath === "/learn/startup-engineering" ||
-      sefPath === "/fr/learn/startup-engineering") {
-    mainLinks.forEach((link) => {
-      const target = new URL(link.href, window.location.href)
-        .pathname.toLowerCase()
-        .replace(/\/index\.html$/, "/")
-        .replace(/\/$/, "");
-      if (target === sefPath) link.classList.add("is-active");
-    });
-    return;
+  const normalize = p => p.toLowerCase().replace(/\/index\.html$/, "/").replace(/\/$/, "") || "/";
+  const path = normalize(location.pathname);
+  const main = Array.from(document.querySelectorAll(".main-nav .nav-link"));
+  const sub = Array.from(document.querySelectorAll(".submenu a"));
+  main.forEach(a => a.classList.remove("is-active"));
+  sub.forEach(a => a.classList.remove("is-active-sub"));
+  const target = a => { const u = new URL(a.href, location.href); return u.origin === location.origin ? normalize(u.pathname) : null; };
+  const exact = main.find(a => target(a) === path);
+  if (exact) { exact.classList.add("is-active"); return; }
+  const matches = sub.filter(a => target(a) === path);
+  const child = matches.find(a => new URL(a.href, location.href).search === location.search && new URL(a.href, location.href).hash === location.hash) || matches[0];
+  if (child) {
+    const parent = child.closest(".has-submenu")?.querySelector(".nav-link--parent");
+    if (parent) { child.classList.add("is-active-sub"); parent.classList.add("is-active"); return; }
   }
-
-  // AFL overview: exact localized route, before generic index matching.
-  const aflPath = path.replace(/\/index\.html$/, "/").replace(/\/$/, "");
-  if (aflPath === "/accounting" || aflPath === "/fr/accounting") {
-    mainLinks.forEach((link) => {
-      const target = new URL(link.href, window.location.href).pathname.toLowerCase().replace(/\/index\.html$/, "/").replace(/\/$/, "");
-      if (target === aflPath) link.classList.add("is-active");
-    });
-    return;
-  }
-
-  /*
-    -------------------------------------------------------
-    STEP 1:
-    محاولة مطابقة الصفحة الحالية مع أحد الروابط الفرعية
-    -------------------------------------------------------
-  */
-  let matchedSubmenuLink = null;
-
-  submenuLinks.forEach((link) => {
-    const href = (link.getAttribute("href") || "").toLowerCase();
-    if (!href) return;
-
-    const cleanHref = href.split("?")[0].split("#")[0];
-
-    if (path.endsWith(cleanHref)) {
-      matchedSubmenuLink = link;
-    }
-  });
-
-  if (matchedSubmenuLink) {
-    matchedSubmenuLink.classList.add("is-active-sub");
-
-    const parentNavItem = matchedSubmenuLink.closest(".has-submenu");
-    const parentMainLink = parentNavItem?.querySelector(".nav-link--parent");
-
-    if (parentMainLink) {
-      parentMainLink.classList.add("is-active");
-      return;
-    }
-  }
-
-  /*
-    -------------------------------------------------------
-    STEP 2:
-    إذا لم توجد مطابقة فرعية، نفعل الرابط الرئيسي حسب القسم
-    -------------------------------------------------------
-  */
-  let activeHref = null;
-
-  if (
-    path.endsWith("/index.html") ||
-    path.endsWith("/")
-  ) {
-    activeHref = "index.html";
-  } else if (path.endsWith("/start-here.html")) {
-    activeHref = "start-here.html";
-  } else if (path.includes("/learn/") || path.endsWith("/learn.html")) {
-    activeHref = "learn.html";
-  } else if (path.includes("/courses/") || path.endsWith("/courses.html")) {
-    activeHref = "courses/index.html";
-  } else if (path.includes("/services/") || path.endsWith("/services.html")) {
-    activeHref = "services.html";
-  } else if (path.includes("/tools/") || path.endsWith("/tools.html")) {
-    activeHref = "tools.html";
-  } else if (path.endsWith("/about.html") || path.endsWith("/expert.html")) {
-    activeHref = "about.html";
-  } else if (path.endsWith("/contact.html")) {
-    activeHref = "contact.html";
-  }
-
-  if (!activeHref) return;
-
-  mainLinks.forEach((link) => {
-    const href = (link.getAttribute("href") || "").toLowerCase();
-    if (href.endsWith(activeHref)) {
-      link.classList.add("is-active");
-    }
-  });
+  const prefix = path === "/fr" || path.startsWith("/fr/") ? "/fr" : "";
+  const sections = [["/learn/startup-engineering", "/learn/startup-engineering"], ["/accounting", "/accounting"], ["/career", "/career"], ["/learn", "/learn.html"], ["/courses", "/courses"], ["/resources", "/resources"], ["/services", "/services.html"], ["/tools", "/tools.html"]];
+  const section = sections.find(([base]) => path === prefix + base || path.startsWith(prefix + base + "/"));
+  const link = section && main.find(a => target(a) === prefix + section[1]);
+  if (link) link.classList.add("is-active");
 }
 
 

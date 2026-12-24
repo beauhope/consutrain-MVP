@@ -8,8 +8,8 @@
   - إظهار صفحة fallback عند تعذر تحميل الصفحات
   =========================================================
 */
-const STATIC_CACHE = "consutrain-v20261224-sef-prod03-dual01";
-const RUNTIME_CACHE = "consutrain-runtime-v20261224-sef-prod03-dual01";
+const STATIC_CACHE = "consutrain-v20261224-sef-prod03-responsive04";
+const RUNTIME_CACHE = "consutrain-runtime-v20261224-sef-prod03-responsive04";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -191,7 +191,7 @@ async function matchCachedAsset(request) {
 
   // Fallback for versioned static resources already cached
   // under the same path without a query string.
-  if (url.search && (
+  if (url.search && !url.searchParams.has("sef_release") && (
     expectedType ||
     url.pathname.endsWith("/assets/data/articles.json") ||
     url.pathname.endsWith("/assets/data/fr-articles.json")
