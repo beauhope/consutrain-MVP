@@ -9,7 +9,10 @@
   var current = 0, timer = null, paused = false, requestId = 0, ready = false;
   var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  var legacy = root.closest("details[data-ct13-legacy]");
+  function visible() { return !legacy || legacy.open; }
   function preload(i) {
+    if (!visible()) return Promise.resolve(false);
     var img = slides[i];
     var source = img.parentElement.querySelector("source[data-srcset]");
     if (source) { source.srcset = source.dataset.srcset; delete source.dataset.srcset; }
@@ -27,7 +30,7 @@
     if (i === current) return;
     var request = ++requestId;
     preload(i).then(function (loaded) {
-      if (!loaded || request !== requestId) return;
+      if (!loaded || !visible() || request !== requestId) return;
       slides[current].classList.remove("is-active");
       slides[current].setAttribute("aria-hidden", "true");
       dots[current].removeAttribute("aria-current");
@@ -41,7 +44,7 @@
   function stop() { if (timer !== null) { window.clearTimeout(timer); timer = null; } }
   function start() {
     stop();
-    if (ready && !paused && !motion.matches && !document.hidden) {
+    if (ready && visible() && !paused && !motion.matches && !document.hidden) {
       timer = window.setTimeout(function () { show((current + 1) % slides.length); start(); }, 5000);
     }
   }
@@ -59,9 +62,13 @@
   else if (motion.addListener) motion.addListener(start);
   function initialize() {
     ready = true;
-    if (!motion.matches) preload(1);
+    if (visible()) { preload(current); if (!motion.matches) preload((current + 1) % slides.length); }
     start();
   }
+  if (legacy) legacy.addEventListener("toggle", function () {
+    if (!legacy.open) { ++requestId; stop(); return; }
+    if (ready) initialize();
+  });
   if (document.readyState === "complete") initialize();
   else window.addEventListener("load", initialize, { once: true });
 }());

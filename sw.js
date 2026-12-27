@@ -8,12 +8,22 @@
   - إظهار صفحة fallback عند تعذر تحميل الصفحات
   =========================================================
 */
-const STATIC_CACHE = "consutrain-v20261224-sef-prod03-responsive04";
-const RUNTIME_CACHE = "consutrain-runtime-v20261224-sef-prod03-responsive04";
+const STATIC_CACHE = "consutrain-v20261228-ct0106-v11";
+const RUNTIME_CACHE = "consutrain-runtime-v20261228-ct0106-v11";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
   "./fr/index.html",
+  "./fr/",
+  "./assets/css/home-mobile-v11.css?v=ct0106-v11",
+  "./assets/css/home-v13.css?v=ct0102-v13",
+  "./assets/js/home-v13.js?v=ct0106-v10",
+  "./assets/js/includes.js?v=ct0106-v10",
+  "./assets/js/home-hero-slideshow.js?v=ct0106-v10",
+  "./assets/css/home-hero-slideshow.css?v=ct0106-v10",
+  "./assets/data/home-cards-v13.json",
+  "./assets/images/home-v13/mobile-hero.webp",
+  "./assets/css/style.css?v=20260711_home_certificate_training",
   "./offline.html",
   "./fr/offline.html",
   "./assets/css/style.css",
@@ -64,7 +74,7 @@ self.addEventListener("activate", (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => ![STATIC_CACHE, RUNTIME_CACHE].includes(key))
+          .filter((key) => /^consutrain-(?:runtime-)?v\d{8}-/.test(key) && ![STATIC_CACHE, RUNTIME_CACHE].includes(key))
           .map((key) => caches.delete(key))
       )
     ).then(() => self.clients.claim())
@@ -134,8 +144,9 @@ function shouldUseNetworkFirstForUiAsset(url) {
 
   return (
     path.includes("/pagefind/") ||
+    /\/assets\/(?:js\/home-(?:v13|hero-slideshow)\.js|css\/home-(?:v13|mobile-v11|hero-slideshow)\.css|data\/home-cards-v13\.json)$/.test(path) ||
     path.endsWith("/assets/js/sef-learning.js") ||
-    path.endsWith("/assets/js/sef-terms.js?v=20261216-s09") ||
+    path.endsWith("/assets/js/sef-terms.js") ||
     path.endsWith("/assets/js/site-search.js") ||
     path.endsWith("/assets/css/site-search.css") ||
     path.includes("/partials/") ||
@@ -191,12 +202,12 @@ async function matchCachedAsset(request) {
 
   // Fallback for versioned static resources already cached
   // under the same path without a query string.
-  if (url.search && !url.searchParams.has("sef_release") && (
+  if (url.search && !url.searchParams.has("sef_release") && !url.searchParams.has("v") && (
     expectedType ||
     url.pathname.endsWith("/assets/data/articles.json") ||
     url.pathname.endsWith("/assets/data/fr-articles.json")
   )) {
-    const fallback = await caches.match(request, {
+    const fallback = await (await caches.open(STATIC_CACHE)).match(request, {
       ignoreSearch: true
     });
     if (await isValid(fallback)) return fallback;

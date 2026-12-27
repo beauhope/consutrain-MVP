@@ -58,7 +58,7 @@
     const content=featured?element("div","ct13-feature-text"):a;
     if(featured && c.image) {
       const holder=element("span","ct13-art"),img=element("img");
-      img.src=safeLocal(c.image);img.alt="";img.width=367;img.height=192;holder.append(img);a.append(holder);
+      img.loading="lazy";img.decoding="async";img.src=safeLocal(c.image);img.alt="";img.width=367;img.height=192;holder.append(img);a.append(holder);
     }
     if(featured && !c.image && c.id === "career" && !desktop.matches){const art=element("span","ct13-art ctm-compass");art.append(svg(c.icon));a.append(art);}
     content.append(featured&&c.tag?element("span","ct13-tag",c.tag):svg(c.icon));

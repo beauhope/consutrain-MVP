@@ -141,6 +141,7 @@ function applyRootPath(htmlText) {
 }
 
 function initCloudflareAnalytics() {
+  if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) return;
   if (document.body?.dataset.disableAnalytics === "true") return;
   if (document.getElementById("cloudflare-web-analytics")) return;
 
