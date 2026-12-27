@@ -1,0 +1,87 @@
+/* CT-01.02 — approved V1.3, scoped to the homepage, desktop only. */
+.ct13-home { display:none; }
+.ct13-legacy > summary { display:none; }
+@media (min-width:1101px) {
+  .ct13-home { display:block; background:#edf4f8; color:#102f48; font-family:Arial,"Segoe UI",Tahoma,sans-serif; line-height:1.5; }
+  .ct13-home *, .ct13-home *::before, .ct13-home *::after { box-sizing:border-box; }
+  .ct13-home a { color:inherit;text-decoration:none; }
+  .ct13-home button,.ct13-home a { cursor:pointer; }
+  .ct13-home a:focus-visible,.ct13-home button:focus-visible,.ct13-legacy>summary:focus-visible { outline:3px solid #087f86;outline-offset:3px; }
+  .ct13-hero { display:flex;position:relative;align-items:stretch;overflow:hidden;min-height:max(290px,18.6vw);background:linear-gradient(125deg,#09243e,#063452 66%,#075c6f);color:#fff; }
+  .ct13-hero-content { width:64%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:max(22px,1.5vw) 3.5%;position:relative;z-index:1; }
+  .ct13-hero-content h2 { color:white;font-size:max(35px,2.9vw);line-height:1.23;margin:0 0 max(8px,.6vw);font-weight:800; }
+  .ct13-hero-content h2 span { color:#ffac42; }
+  .ct13-slogan { color:#e5f3f8;font-size:max(21px,1.52vw);font-weight:700;line-height:1.4;margin:0 0 max(7px,.45vw); }
+  .ct13-intro { color:#d6e8f2;font-size:max(16px,1vw);margin:0 0 max(13px,.8vw); }
+  .ct13-benefits { display:flex;flex-wrap:wrap;justify-content:center;gap:max(8px,.55vw);margin-bottom:max(16px,.95vw); }
+  .ct13-benefits span { border:1px solid #397b96;border-radius:8px;padding:max(6px,.4vw) max(11px,.75vw);color:#eefaff;font-size:max(13px,.82vw); }
+  .ct13-home .ct13-cta { display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(#ffac48,#f57b09);color:#122537;font-weight:800;border-radius:10px;padding:max(10px,.6vw) max(23px,1.35vw);font-size:max(16px,.98vw); }
+  .ct13-photo { width:36%;position:absolute;inset-block:0;inset-inline-end:0;margin:0;overflow:hidden;background:#0a304b;clip-path:polygon(16% 0,100% 0,100% 100%,0 100%); }
+  html[dir=rtl] .ct13-photo { clip-path:polygon(0 0,100% 0,84% 100%,0 100%); }
+  .ct13-photo img { width:100%;height:100%;display:block;object-fit:cover;object-position:50% 20%; }
+  .ct13-photo figcaption { position:absolute;bottom:12px;inset-inline-end:16px;border-radius:5px;background:#062d45d9;color:white;padding:4px 9px;font-size:max(11px,.7vw); }
+  .ct13-wrap { width:94%;margin-inline:auto;padding:max(16px,1vw) 0 max(20px,1.2vw);scroll-margin-top:150px; }
+  .ct13-wrap>h2 { font-size:max(20px,1.34vw);margin:0 0 max(10px,.65vw);color:#102f48;font-weight:800; }
+  .ct13-featured { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:max(14px,.85vw);margin-bottom:max(15px,.8vw); }
+  .ct13-home .ct13-feature { display:flex;align-items:center;position:relative;overflow:hidden;border:1px solid #cadddf;border-radius:max(14px,.85vw);background:linear-gradient(130deg,#e4f4fa,#c7dfef);min-height:max(176px,10.7vw);text-align:start;color:#102f48; }
+  .ct13-feature-text { padding:max(17px,1.2vw);position:relative;z-index:1;width:61%;display:flex;flex-direction:column;align-items:flex-start;gap:max(5px,.4vw); }
+  .ct13-feature h3 { font-size:max(22px,1.5vw);line-height:1.27;margin:0;color:#102f48;font-weight:800; }
+  .ct13-feature p { font-size:max(14px,.95vw);line-height:1.45;margin:0;color:#39586c; }
+  .ct13-art { position:absolute;inset-block:0;inset-inline-end:0;width:43%;overflow:hidden;mask-image:linear-gradient(to left,black 78%,transparent); }
+  html[dir=rtl] .ct13-art { mask-image:linear-gradient(to right,black 78%,transparent); }
+  .ct13-art img { display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%; }
+  .ct13-tag { color:#fff;background:#087b84;border-radius:6px;padding:2px 12px;font-weight:800;font-size:max(13px,.85vw); }
+  [data-ct13-card=afl] .ct13-tag { background:#dc6e14; }
+  .ct13-more { font-size:max(13px,.85vw);font-weight:800;color:#096c79; }
+  .ct13-status { font-size:max(10px,.63vw);font-weight:700;color:#80500b;background:#fff3d9;padding:2px 6px;border-radius:4px; }
+  .ct13-groups { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:max(12px,.9vw); }
+  .ct13-category { min-width:0; }
+  .ct13-category>h3 { font-size:max(17px,1.05vw);margin:0 0 max(9px,.52vw);color:#102f48;font-weight:800; }
+  .ct13-tiles { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:max(8px,.5vw); }
+  .ct13-home .ct13-tile { min-width:0;min-height:max(137px,8.55vw);padding:max(10px,.6vw) max(7px,.4vw);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:max(7px,.42vw);border-radius:12px;border:1px solid #ffffffb0;background:var(--ct13-bg);color:#163349; }
+  .ct13-tile h3 { font-size:max(14px,.98vw);line-height:1.35;font-weight:800;margin:0;color:#163349;overflow-wrap:anywhere; }
+  .ct13-tile p { font-size:max(12px,.76vw);line-height:1.45;margin:0;color:#496576;overflow-wrap:anywhere; }
+  .ct13-home svg { width:max(32px,2.15vw);height:max(32px,2.15vw);color:var(--ct13-tone);flex:none; }
+  .ct13-tone-blue{--ct13-bg:#dceef9;--ct13-tone:#096ba4}.ct13-tone-green{--ct13-bg:#e0f0e7;--ct13-tone:#147847}.ct13-tone-amber{--ct13-bg:#fff0d9;--ct13-tone:#a66214}.ct13-tone-rose{--ct13-bg:#f7e4e0;--ct13-tone:#ad4935}.ct13-tone-teal{--ct13-bg:#d9efef;--ct13-tone:#087d82}.ct13-tone-violet{--ct13-bg:#eae5f8;--ct13-tone:#6440a4}.ct13-tone-orange{--ct13-bg:#ffe8ca;--ct13-tone:#b95d12}
+  .ct13-feature,.ct13-tile{transition:transform .2s,box-shadow .2s}
+  .ct13-feature:hover,.ct13-tile:hover{transform:translateY(-3px);box-shadow:0 9px 20px #12364d1c}
+  .ct13-quick { display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:max(12px,.75vw);margin-top:max(17px,1vw); }
+  .ct13-quick section { background:#fff;border:1px solid #d8e4eb;border-radius:12px;padding:max(14px,.85vw); }
+  .ct13-quick h3{font-size:max(16px,1.05vw);margin:0 0 8px;color:#102f48;font-weight:800}
+  .ct13-quick p{font-size:max(12px,.78vw);color:#536a7d;margin:0 0 6px}
+  .ct13-quick a,.ct13-quick button{display:inline-block;border:0;background:#e3f0f4;color:#102f48;border-radius:7px;font:inherit;font-size:max(12px,.78vw);font-weight:700;padding:8px 12px;margin:2px}
+  .ct13-live { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px; }
+  .ct13-live > section { min-width:0; }
+  .ct13-live .container { width:100%;max-width:none;padding-inline:0; }
+  .ct13-legacy > summary { display:list-item;cursor:pointer;margin:18px auto;width:94%;padding:14px 20px;border:1px solid #d2e1e9;background:#f0f6fa;border-radius:10px;font-weight:700;color:#102f48; }
+}
+@media(min-width:1101px) and (max-width:1300px){.ct13-hero-content h2{font-size:33px}.ct13-slogan{font-size:20px}.ct13-feature h3{font-size:20px}.ct13-tile h3{font-size:13px}.ct13-tile p{font-size:11.5px}}
+@media(prefers-reduced-motion:reduce){.ct13-feature,.ct13-tile{transition:none}}
+
+html[lang="ar"] .ct13-home :is(.ct13-feature,.ct13-tile,.ct13-quick>section,.ct13-live>section),html[lang="ar"] .ct13-home :is(.ct13-feature,.ct13-tile,.ct13-quick>section,.ct13-live>section) :is(h2,h3,p,span,a,button,strong) {font-family:"Cairo",Arial,"Segoe UI",Tahoma,sans-serif;}
+
+/* CT-01.02.03 V1.3.2 — compact homepage desktop header and hero only. */
+@media (min-width:1101px) {
+  body.home-page #header-placeholder {min-height:0;}
+  body.home-page #header-placeholder .site-header--dual .header-wrap {min-height:0;padding:3px 16px;gap:8px;}
+  body.home-page #header-placeholder .site-header--dual .header-nav-row {padding:2px 6px;gap:1px 9px;}
+  body.home-page #header-placeholder .site-header--dual .main-nav .nav-link {font-size:13px;line-height:1.35;padding:4px 3px;}
+  body.home-page #header-placeholder .site-header--dual .brand-logo {width:clamp(125px,10.5vw,170px);}
+  body.home-page #header-placeholder .brand-cluster .language-badge {height:32px;min-width:32px;font-size:12px;padding:0 7px;}
+  body.home-page #header-placeholder .site-header--dual .header-account-link {font-size:13px;padding:5px 8px;}
+  body.home-page #header-placeholder .subscriber-global-entry .container {padding-top:3px;padding-bottom:3px;gap:10px;}
+  body.home-page #header-placeholder .subscriber-global-entry .ct-global-search__form {min-height:30px;}
+  body.home-page #header-placeholder .subscriber-global-entry .ct-global-search__input {padding:4px 11px;font-size:13px;}
+  body.home-page #header-placeholder .subscriber-global-entry .ct-global-search__submit {min-height:30px;width:34px;}
+  body.home-page #header-placeholder .subscriber-global-entry .subscriber-global-trigger {min-height:30px;}
+  .ct13-home .ct13-hero {min-height:max(218px,13.9vw);}
+  .ct13-home .ct13-hero-content {padding:max(14px,.9vw) 3.5%;}
+  .ct13-home .ct13-hero-content h2 {font-size:max(30px,2.48vw);line-height:1.2;margin:0 0 5px;}
+  .ct13-home .ct13-slogan {font-size:max(18px,1.35vw);line-height:1.35;margin:0 0 4px;}
+  .ct13-home .ct13-intro {font-size:max(14px,.9vw);line-height:1.45;margin:0 0 8px;}
+  .ct13-home .ct13-benefits {gap:8px;margin-bottom:9px;}
+  .ct13-home .ct13-benefits span {font-size:max(12px,.75vw);padding:4px 10px;}
+  .ct13-home .ct13-cta {font-size:max(15px,.9vw);padding:7px 21px;}
+  .ct13-home .ct13-photo img {object-position:50% 36%;}
+  .ct13-home #ct13-explore {scroll-margin-top:calc(var(--breadcrumbs-sticky-top,115px) + 10px);}
+}
