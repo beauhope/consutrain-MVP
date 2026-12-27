@@ -60,6 +60,7 @@
       const holder=element("span","ct13-art"),img=element("img");
       img.src=safeLocal(c.image);img.alt="";img.width=367;img.height=192;holder.append(img);a.append(holder);
     }
+    if(featured && !c.image && c.id === "career" && !desktop.matches){const art=element("span","ct13-art ctm-compass");art.append(svg(c.icon));a.append(art);}
     content.append(featured&&c.tag?element("span","ct13-tag",c.tag):svg(c.icon));
     content.append(element("h3","",c.title[locale]),element("p","",c.description[locale]));
     if(c.status==="development")content.append(element("span","ct13-status",ar?"قيد التطوير":"En développement"));
@@ -79,15 +80,19 @@
     }
   }
   let initial = true;
+  let loadedCards = null;
+  function displayCards(cards) {
+    render(desktop.matches ? cards : cards.map(c => c.id === "career" ? {...c,group:"featured",tag:"CCN"} : c));
+  }
   function syncLayout() {
     if(desktop.matches) {
       if(live)anchors.forEach(({node})=>live.append(node));
       if(initial){legacy.open=false;initial=false;}
       openHashTarget();
     } else {
-      anchors.forEach(({node,place})=>place.after(node));
-      legacy.open=true;
-      initial=true;
+      if(live)anchors.forEach(({node})=>live.append(node));
+      if(initial){legacy.open=false;initial=false;}
+      openHashTarget();
     }
   }
   function openHashTarget() {
@@ -97,10 +102,10 @@
     if(target&&legacy.contains(target))legacy.open=true;
   }
   window.addEventListener("hashchange",openHashTarget);
-  desktop.addEventListener("change",syncLayout);
+  desktop.addEventListener("change",()=>{syncLayout();if(loadedCards)displayCards(loadedCards);});
   syncLayout();
   fetch("/assets/data/home-cards-v13.json",{cache:"no-cache"})
     .then(response=>{if(!response.ok)throw Error("registry unavailable");return response.json();})
-    .then(validate).then(render)
+    .then(validate).then(cards=>{loadedCards=cards;displayCards(cards);})
     .catch(()=>console.warn("CT-01: using built-in homepage cards"));
 })();
