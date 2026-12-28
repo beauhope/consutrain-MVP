@@ -8,14 +8,14 @@
   - إظهار صفحة fallback عند تعذر تحميل الصفحات
   =========================================================
 */
-const STATIC_CACHE = "consutrain-v20261228-ct0106-v11";
-const RUNTIME_CACHE = "consutrain-runtime-v20261228-ct0106-v11";
+const STATIC_CACHE = "consutrain-v20261228-ct0107-v10";
+const RUNTIME_CACHE = "consutrain-runtime-v20261228-ct0107-v10";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
   "./fr/index.html",
   "./fr/",
-  "./assets/css/home-mobile-v11.css?v=ct0106-v11",
+  "./assets/css/home-mobile-v11.css?v=ct0107-v10",
   "./assets/css/home-v13.css?v=ct0102-v13",
   "./assets/js/home-v13.js?v=ct0106-v10",
   "./assets/js/includes.js?v=ct0106-v10",
