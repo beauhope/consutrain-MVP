@@ -1,249 +1,301 @@
 {
-  "schemaVersion": 1,
-  "cards": [
-    {
-      "id": "sef",
-      "group": "featured",
-      "title": {
-        "ar": "هندسة الشركات الناشئة",
-        "fr": "Ingénierie des startups"
-      },
-      "description": {
-        "ar": "من الفكرة إلى بناء مشروع قابل للنمو",
-        "fr": "De l’idée à un projet prêt à grandir"
-      },
-      "icon": "rocket",
-      "tone": "teal",
-      "tag": "SEF",
-      "visible": true,
-      "order": 0,
-      "route": {
-        "ar": "/learn/startup-engineering/index.html",
-        "fr": "/fr/learn/startup-engineering/index.html"
-      },
-      "status": "available",
-      "image": "/assets/images/home-v13/sef.jpg"
-    },
-    {
-      "id": "afl",
-      "group": "featured",
-      "title": {
-        "ar": "المختبر المحاسبي والمالي",
-        "fr": "Laboratoire comptable et financier"
-      },
-      "description": {
-        "ar": "تعلم المحاسبة بالممارسة والتطبيق العملي",
-        "fr": "Apprenez la comptabilité par la pratique"
-      },
-      "icon": "calc",
-      "tone": "orange",
-      "tag": "AFL",
-      "visible": true,
-      "order": 1,
-      "route": {
-        "ar": "/accounting/index.html",
-        "fr": "/fr/accounting/index.html"
-      },
-      "status": "available",
-      "image": "/assets/images/home-v13/afl.jpg"
-    },
-    {
-      "id": "training",
-      "group": "learning",
-      "title": {
-        "ar": "الدورات والتدريب",
-        "fr": "Formation et cours"
-      },
-      "description": {
-        "ar": "طور مهاراتك ومعارفك المهنية",
-        "fr": "Développez vos compétences professionnelles"
-      },
-      "icon": "cap",
-      "tone": "blue",
-      "tag": "",
-      "visible": true,
-      "order": 2,
-      "route": {
-        "ar": "/courses/index.html",
-        "fr": "/fr/courses/index.html"
-      },
-      "status": "available"
-    },
-    {
-      "id": "paths",
-      "group": "learning",
-      "title": {
-        "ar": "المسارات التعليمية المجانية",
-        "fr": "Parcours gratuits"
-      },
-      "description": {
-        "ar": "تعلم وفق مسارات منظمة",
-        "fr": "Apprenez avec des parcours structurés"
-      },
-      "icon": "book",
-      "tone": "green",
-      "tag": "",
-      "visible": true,
-      "order": 3,
-      "route": {
-        "ar": "/learn/learning-paths.html",
-        "fr": "/fr/learn/learning-paths.html"
-      },
-      "status": "available"
-    },
-    {
-      "id": "career",
-      "group": "learning",
-      "title": {
-        "ar": "التوجيه المهني",
-        "fr": "Orientation professionnelle"
-      },
-      "description": {
-        "ar": "خطط لمسارك المهني",
-        "fr": "Construisez votre parcours professionnel"
-      },
-      "icon": "compass",
-      "tone": "amber",
-      "tag": "",
-      "visible": true,
-      "order": 4,
-      "route": {
-        "ar": "/career/index.html",
-        "fr": "/fr/career/index.html"
-      },
-      "status": "development"
-    },
-    {
-      "id": "consulting",
-      "group": "practice",
-      "title": {
-        "ar": "الاستشارات",
-        "fr": "Conseil"
-      },
-      "description": {
-        "ar": "حلول مؤسسية متخصصة",
-        "fr": "Des solutions pour les organisations"
-      },
-      "icon": "people",
-      "tone": "rose",
-      "tag": "",
-      "visible": true,
-      "order": 5,
-      "route": {
-        "ar": "/services.html",
-        "fr": "/fr/services.html"
-      },
-      "status": "available"
-    },
-    {
-      "id": "simulator",
-      "group": "practice",
-      "title": {
-        "ar": "محاكي المشاريع",
-        "fr": "Simulateur de projets"
-      },
-      "description": {
-        "ar": "تدرب على إدارة المشاريع",
-        "fr": "Entraînez-vous à gérer des projets"
-      },
-      "icon": "chart",
-      "tone": "teal",
-      "tag": "",
-      "visible": true,
-      "order": 6,
-      "route": {
-        "ar": "/tools/project-exam-lab/index.html",
-        "fr": "/fr/tools/project-exam-lab/index.html"
-      },
-      "status": "available"
-    },
-    {
-      "id": "tools",
-      "group": "practice",
-      "title": {
-        "ar": "الأدوات والمحاكيات",
-        "fr": "Outils et simulateurs"
-      },
-      "description": {
-        "ar": "أدوات عملية للتقييم والتطبيق",
-        "fr": "Des outils pour évaluer et appliquer"
-      },
-      "icon": "tool",
-      "tone": "violet",
-      "tag": "",
-      "visible": true,
-      "order": 7,
-      "route": {
-        "ar": "/tools.html",
-        "fr": "/fr/tools.html"
-      },
-      "status": "available"
-    },
-    {
-      "id": "flash",
-      "group": "knowledge",
-      "title": {
-        "ar": "الومضة الإدارية",
-        "fr": "Flash management"
-      },
-      "description": {
-        "ar": "أفكار إدارية مختصرة قابلة للتطبيق",
-        "fr": "Des idées de management à mettre en pratique"
-      },
-      "icon": "bulb",
-      "tone": "amber",
-      "tag": "",
-      "visible": true,
-      "order": 8,
-      "route": {
-        "ar": "/tools/management-flash.html",
-        "fr": "/fr/tools/management-flash.html"
-      },
-      "status": "available"
-    },
-    {
-      "id": "radar",
-      "group": "knowledge",
-      "title": {
-        "ar": "الرادار التقني",
-        "fr": "Radar technologique"
-      },
-      "description": {
-        "ar": "واكب التقنية والذكاء الاصطناعي",
-        "fr": "Suivez les tendances technologiques et IA"
-      },
-      "icon": "radar",
-      "tone": "blue",
-      "tag": "",
-      "visible": true,
-      "order": 9,
-      "route": {
-        "ar": "/learn/management-tech-radar.html",
-        "fr": "/fr/learn/management-tech-radar.html"
-      },
-      "status": "available"
-    },
-    {
-      "id": "resources",
-      "group": "knowledge",
-      "title": {
-        "ar": "الموارد المجانية",
-        "fr": "Ressources gratuites"
-      },
-      "description": {
-        "ar": "أدلة ونماذج عملية جاهزة",
-        "fr": "Guides et modèles pratiques"
-      },
-      "icon": "folder",
-      "tone": "green",
-      "tag": "",
-      "visible": true,
-      "order": 10,
-      "route": {
-        "ar": "/resources/index.html",
-        "fr": "/fr/resources/index.html"
-      },
-      "status": "available"
-    }
-  ]
+    "schemaVersion":  1,
+    "cards":  [
+                  {
+                      "id":  "sef",
+                      "group":  "featured",
+                      "title":  {
+                                    "ar":  "هندسة الشركات الناشئة",
+                                    "fr":  "Ingénierie des startups"
+                                },
+                      "description":  {
+                                          "ar":  "من الفكرة إلى بناء مشروع قابل للنمو",
+                                          "fr":  "De l’idée à un projet prêt à grandir"
+                                      },
+                      "icon":  "rocket",
+                      "tone":  "teal",
+                      "tag":  "SEF",
+                      "visible":  true,
+                      "order":  0,
+                      "route":  {
+                                    "ar":  "/learn/startup-engineering/index.html",
+                                    "fr":  "/fr/learn/startup-engineering/index.html"
+                                },
+                      "status":  "available",
+                      "image":  "/assets/images/home-v13/sef.jpg"
+                  },
+                  {
+                      "id":  "afl",
+                      "group":  "featured",
+                      "title":  {
+                                    "ar":  "المختبر المحاسبي والمالي",
+                                    "fr":  "Laboratoire comptable et financier"
+                                },
+                      "description":  {
+                                          "ar":  "تعلم المحاسبة بالممارسة والتطبيق العملي",
+                                          "fr":  "Apprenez la comptabilité par la pratique"
+                                      },
+                      "icon":  "calc",
+                      "tone":  "orange",
+                      "tag":  "AFL",
+                      "visible":  true,
+                      "order":  1,
+                      "route":  {
+                                    "ar":  "/accounting/index.html",
+                                    "fr":  "/fr/accounting/index.html"
+                                },
+                      "status":  "available",
+                      "image":  "/assets/images/home-v13/afl.jpg"
+                  },
+                  {
+                      "id":  "simulator",
+                      "group":  "featured",
+                      "title":  {
+                                    "ar":  "محاكي المشاريع",
+                                    "fr":  "Simulateur de projets"
+                                },
+                      "description":  {
+                                          "ar":  "تدرب على إدارة المشاريع",
+                                          "fr":  "Entraînez-vous à gérer des projets"
+                                      },
+                      "icon":  "chart",
+                      "tone":  "teal",
+                      "tag":  "Simulation",
+                      "visible":  true,
+                      "order":  2,
+                      "route":  {
+                                    "ar":  "/tools/project-exam-lab/index.html",
+                                    "fr":  "/fr/tools/project-exam-lab/index.html"
+                                },
+                      "status":  "available",
+                      "image":  "/assets/images/home-v13/simulator.jpg"
+                  },
+                  {
+                      "id":  "career",
+                      "group":  "featured",
+                      "title":  {
+                                    "ar":  "التوجيه المهني",
+                                    "fr":  "Orientation professionnelle"
+                                },
+                      "description":  {
+                                          "ar":  "خطط لمسارك المهني",
+                                          "fr":  "Construisez votre parcours professionnel"
+                                      },
+                      "icon":  "compass",
+                      "tone":  "violet",
+                      "tag":  "CCN",
+                      "visible":  true,
+                      "order":  3,
+                      "route":  {
+                                    "ar":  "/career/index.html",
+                                    "fr":  "/fr/career/index.html"
+                                },
+                      "status":  "development",
+                      "image":  "/assets/images/home-v13/career.jpg"
+                  },
+                  {
+                      "id":  "free-training",
+                      "group":  "learning",
+                      "title":  {
+                                    "ar":  "الدورات المجانية",
+                                    "fr":  "Formations gratuites"
+                                },
+                      "description":  {
+                                          "ar":  "طور مهاراتك وفق وتيرتك الخاصة",
+                                          "fr":  "Développez vos compétences à votre rythme"
+                                      },
+                      "icon":  "cap",
+                      "tone":  "blue",
+                      "tag":  "",
+                      "visible":  true,
+                      "order":  4,
+                      "route":  {
+                                    "ar":  "/learn/free-certificate-training.html",
+                                    "fr":  "/fr/learn/free-certificate-training.html"
+                                },
+                      "status":  "available",
+                      "image":  "/assets/images/home-v13/free-training.jpg"
+                  },
+                  {
+                      "id":  "paths",
+                      "group":  "learning",
+                      "title":  {
+                                    "ar":  "المسارات التعليمية",
+                                    "fr":  "Parcours d\u0027apprentissage"
+                                },
+                      "description":  {
+                                          "ar":  "تعلم وفق مسارات منظمة",
+                                          "fr":  "Apprenez avec des parcours structurés"
+                                      },
+                      "icon":  "book",
+                      "tone":  "green",
+                      "tag":  "",
+                      "visible":  true,
+                      "order":  5,
+                      "route":  {
+                                    "ar":  "/learn/learning-paths.html",
+                                    "fr":  "/fr/learn/learning-paths.html"
+                                },
+                      "status":  "available",
+                      "image":  "/assets/images/home-v13/paths.jpg"
+                  },
+                  {
+                      "id":  "radar",
+                      "group":  "learning",
+                      "title":  {
+                                    "ar":  "الرادار التقني",
+                                    "fr":  "Radar technologique"
+                                },
+                      "description":  {
+                                          "ar":  "واكب التقنية والذكاء الاصطناعي",
+                                          "fr":  "Suivez les tendances technologiques et IA"
+                                      },
+                      "icon":  "radar",
+                      "tone":  "blue",
+                      "tag":  "",
+                      "visible":  true,
+                      "order":  6,
+                      "route":  {
+                                    "ar":  "/learn/management-tech-radar.html",
+                                    "fr":  "/fr/learn/management-tech-radar.html"
+                                },
+                      "status":  "available",
+                      "image":  "/assets/images/home-v13/radar.jpg"
+                  },
+                  {
+                      "id":  "consulting",
+                      "group":  "practice",
+                      "title":  {
+                                    "ar":  "الخدمات الاستشارية",
+                                    "fr":  "Services de conseil"
+                                },
+                      "description":  {
+                                          "ar":  "حلول مؤسسية متخصصة",
+                                          "fr":  "Des solutions pour les organisations"
+                                      },
+                      "icon":  "people",
+                      "tone":  "rose",
+                      "tag":  "",
+                      "visible":  true,
+                      "order":  7,
+                      "route":  {
+                                    "ar":  "/services.html",
+                                    "fr":  "/fr/services.html"
+                                },
+                      "status":  "available",
+                      "image":  "/assets/images/home-v13/consulting.jpg"
+                  },
+                  {
+                      "id":  "training",
+                      "group":  "practice",
+                      "title":  {
+                                    "ar":  "الدورات التدريبية",
+                                    "fr":  "Formations professionnelles"
+                                },
+                      "description":  {
+                                          "ar":  "طور مهاراتك ومعارفك المهنية",
+                                          "fr":  "Développez vos compétences professionnelles"
+                                      },
+                      "icon":  "cap",
+                      "tone":  "blue",
+                      "tag":  "",
+                      "visible":  true,
+                      "order":  8,
+                      "route":  {
+                                    "ar":  "/courses/index.html",
+                                    "fr":  "/fr/courses/index.html"
+                                },
+                      "status":  "available",
+                      "image":  "/assets/images/home-v13/training.jpg"
+                  },
+                  {
+                      "id":  "workshops",
+                      "group":  "practice",
+                      "title":  {
+                                    "ar":  "الورشات التطبيقية",
+                                    "fr":  "Ateliers pratiques"
+                                },
+                      "description":  {
+                                          "ar":  "طبق معارفك من خلال حالات عملية",
+                                          "fr":  "Appliquez vos connaissances à des cas concrets"
+                                      },
+                      "icon":  "people",
+                      "tone":  "violet",
+                      "tag":  "",
+                      "visible":  true,
+                      "order":  9,
+                      "route":  {
+                                    "ar":  "/courses/practical-workshops/",
+                                    "fr":  "/fr/courses/practical-workshops.html"
+                                },
+                      "status":  "available",
+                      "image":  "/assets/images/home-v13/workshops.jpg"
+                  },
+                  {
+                      "id":  "flash",
+                      "group":  "knowledge",
+                      "title":  {
+                                    "ar":  "الومضة الإدارية",
+                                    "fr":  "Flash management"
+                                },
+                      "description":  {
+                                          "ar":  "أفكار إدارية مختصرة قابلة للتطبيق",
+                                          "fr":  "Des idées de management à mettre en pratique"
+                                      },
+                      "icon":  "bulb",
+                      "tone":  "amber",
+                      "tag":  "",
+                      "visible":  true,
+                      "order":  10,
+                      "route":  {
+                                    "ar":  "/tools/management-flash.html",
+                                    "fr":  "/fr/tools/management-flash.html"
+                                },
+                      "status":  "available"
+                  },
+                  {
+                      "id":  "resources",
+                      "group":  "knowledge",
+                      "title":  {
+                                    "ar":  "الموارد المجانية",
+                                    "fr":  "Ressources gratuites"
+                                },
+                      "description":  {
+                                          "ar":  "أدلة ونماذج عملية جاهزة",
+                                          "fr":  "Guides et modèles pratiques"
+                                      },
+                      "icon":  "folder",
+                      "tone":  "green",
+                      "tag":  "",
+                      "visible":  true,
+                      "order":  11,
+                      "route":  {
+                                    "ar":  "/resources/index.html",
+                                    "fr":  "/fr/resources/index.html"
+                                },
+                      "status":  "available"
+                  },
+                  {
+                      "id":  "tools",
+                      "group":  "knowledge",
+                      "title":  {
+                                    "ar":  "الأدوات والمحاكيات",
+                                    "fr":  "Outils et simulateurs"
+                                },
+                      "description":  {
+                                          "ar":  "أدوات عملية للتقييم والتطبيق",
+                                          "fr":  "Des outils pour évaluer et appliquer"
+                                      },
+                      "icon":  "tool",
+                      "tone":  "violet",
+                      "tag":  "",
+                      "visible":  true,
+                      "order":  12,
+                      "route":  {
+                                    "ar":  "/tools.html",
+                                    "fr":  "/fr/tools.html"
+                                },
+                      "status":  "available"
+                  }
+              ]
 }

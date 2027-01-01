@@ -8,21 +8,31 @@
   - إظهار صفحة fallback عند تعذر تحميل الصفحات
   =========================================================
 */
-const STATIC_CACHE = "consutrain-v20261231-afl-v2-v11";
-const RUNTIME_CACHE = "consutrain-runtime-v20261231-afl-v2-v11";
+const STATIC_CACHE = "consutrain-v20270101-home-ct0102-v12";
+const RUNTIME_CACHE = "consutrain-runtime-v20270101-home-ct0102-v12";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
   "./fr/index.html",
   "./fr/",
-  "./assets/css/home-mobile-v11.css?v=ct0107-v10",
-  "./assets/css/home-v13.css?v=ct0102-v13",
-  "./assets/js/home-v13.js?v=ct0106-v10",
+  "./assets/css/home-mobile-v11.css?v=ct010216",
+  "./assets/css/home-v13.css?v=ct010216",
+  "./assets/js/home-v13.js?v=ct010216",
   "./assets/js/includes.js?v=ct0106-v10",
   "./assets/js/home-hero-slideshow.js?v=ct0106-v10",
   "./assets/css/home-hero-slideshow.css?v=ct0106-v10",
-  "./assets/data/home-cards-v13.json",
+  "./assets/data/home-cards-v13.json?v=ct010216",
   "./assets/images/home-v13/mobile-hero.webp",
+  "./assets/images/home-v13/sef.jpg",
+  "./assets/images/home-v13/afl.jpg",
+  "./assets/images/home-v13/simulator.jpg",
+  "./assets/images/home-v13/career.jpg",
+  "./assets/images/home-v13/free-training.jpg",
+  "./assets/images/home-v13/paths.jpg",
+  "./assets/images/home-v13/radar.jpg",
+  "./assets/images/home-v13/consulting.jpg",
+  "./assets/images/home-v13/training.jpg",
+  "./assets/images/home-v13/workshops.jpg",
   "./assets/css/style.css?v=20260711_home_certificate_training",
   "./offline.html",
   "./fr/offline.html",

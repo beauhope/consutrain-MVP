@@ -55,16 +55,17 @@
     const featured=c.group==="featured";
     const a=element("a","ct13-"+(featured?"feature":"tile")+" ct13-tone-"+c.tone);
     a.href=safeLocal(c.route[locale]);a.dataset.ct13Card=c.id;
-    const content=featured?element("div","ct13-feature-text"):a;
-    if(featured && c.image) {
+    const illustrated=!featured&&!!c.image;const content=featured?element("div","ct13-feature-text"):illustrated?element("div","ct13-tile-text"):a;if(illustrated)a.classList.add("ct13-illustrated");
+    if(c.image) {
       const holder=element("span","ct13-art"),img=element("img");
       img.loading="lazy";img.decoding="async";img.src=safeLocal(c.image);img.alt="";img.width=367;img.height=192;holder.append(img);a.append(holder);
     }
-    if(featured && !c.image && c.id === "career" && !desktop.matches){const art=element("span","ct13-art ctm-compass");art.append(svg(c.icon));a.append(art);}
+    if(featured && !c.image){const art=element("span","ct13-art ct13-icon-art");art.append(svg(c.icon));a.append(art);}
     content.append(featured&&c.tag?element("span","ct13-tag",c.tag):svg(c.icon));
     content.append(element("h3","",c.title[locale]),element("p","",c.description[locale]));
     if(c.status==="development")content.append(element("span","ct13-status",ar?"قيد التطوير":"En développement"));
     if(featured){content.append(element("span","ct13-more",ar?"استكشف ←":"Découvrir →"));a.append(content);}
+    if(illustrated)a.append(content);
     return a;
   }
   function render(cards) {
@@ -82,7 +83,7 @@
   let initial = true;
   let loadedCards = null;
   function displayCards(cards) {
-    render(desktop.matches ? cards : cards.map(c => c.id === "career" ? {...c,group:"featured",tag:"CCN"} : c));
+    render(cards);
   }
   function syncLayout() {
     if(desktop.matches) {
@@ -104,7 +105,7 @@
   window.addEventListener("hashchange",openHashTarget);
   desktop.addEventListener("change",()=>{syncLayout();if(loadedCards)displayCards(loadedCards);});
   syncLayout();
-  fetch("/assets/data/home-cards-v13.json",{cache:"no-cache"})
+  fetch("/assets/data/home-cards-v13.json?v=ct010216",{cache:"no-cache"})
     .then(response=>{if(!response.ok)throw Error("registry unavailable");return response.json();})
     .then(validate).then(cards=>{loadedCards=cards;displayCards(cards);})
     .catch(()=>console.warn("CT-01: using built-in homepage cards"));

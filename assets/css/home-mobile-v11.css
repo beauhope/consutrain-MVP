@@ -16,3 +16,99 @@
   body.home-page #header-placeholder .site-header--dual{z-index:3002;}
   body.home-page #header-placeholder .subscriber-global-entry{position:relative;z-index:0;}
 }
+
+
+/* CT-01.02 - local mobile preview */
+@media(max-width:1100px) {
+  .ct13-feature[data-ct13-card="simulator"] {
+    background:#174d55;
+  }
+  .ct13-feature[data-ct13-card="radar"] {
+    background:#204b76;
+  }
+  .ct13-feature[data-ct13-card="free-training"] {
+    background:#205b46;
+  }
+  .ct13-home .ct13-icon-art {
+    display:grid;
+    place-items:center;
+    mask-image:none;
+    width:30%;
+  }
+  .ct13-home .ct13-icon-art svg {
+    width:48px;
+    height:48px;
+    color:#fff;
+  }
+  .ct102-groups [data-ct13-cards="knowledge"] {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+/* CT-01.02.08 - unified mobile cards */
+@media(max-width:1100px) {
+  .ct13-home .ct13-featured {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .ct13-home .ct13-feature[data-ct13-card="career"] {
+    background:#514178;
+  }
+  .ct13-home .ct102-groups .ct13-tiles {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+}
+@media(max-width:359px) {
+  .ct13-home .ct102-groups .ct13-tiles {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+
+/* CT-01.02.16 - illustrated mobile cards */
+
+@media(max-width:1100px) {
+
+  .ct13-home .ct102-groups .ct13-tiles {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+
+  .ct13-home .ct13-tile.ct13-illustrated {
+    display:flex;
+    flex-direction:column;
+    padding:0 0 10px;
+    align-items:center;
+  }
+
+  .ct13-home .ct13-illustrated .ct13-art {
+    position:relative;
+    inset:auto;
+    width:100%;
+    height:auto;
+    aspect-ratio:1.91;
+    mask-image:none;
+    -webkit-mask-image:none;
+  }
+
+  html[dir="rtl"] .ct13-home .ct13-illustrated .ct13-art {
+    mask-image:none;
+    -webkit-mask-image:none;
+  }
+
+  .ct13-home .ct13-illustrated .ct13-tile-text {
+    width:100%;
+    box-sizing:border-box;
+    padding:8px;
+    gap:5px;
+  }
+
+  .ct13-home .ct13-illustrated .ct13-tile-text svg {
+    width:22px;
+    height:22px;
+  }
+}
+
+@media(max-width:359px) {
+  .ct13-home .ct102-groups .ct13-tiles {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
