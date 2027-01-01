@@ -9,8 +9,8 @@
   .ct13-home a:focus-visible,.ct13-home button:focus-visible,.ct13-legacy>summary:focus-visible { outline:3px solid #087f86;outline-offset:3px; }
   .ct13-hero { display:flex;position:relative;align-items:stretch;overflow:hidden;min-height:max(290px,18.6vw);background:linear-gradient(125deg,#09243e,#063452 66%,#075c6f);color:#fff; }
   .ct13-hero-content { width:64%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:max(22px,1.5vw) 3.5%;position:relative;z-index:1; }
-  .ct13-hero-content h2 { color:white;font-size:max(35px,2.9vw);line-height:1.23;margin:0 0 max(8px,.6vw);font-weight:800; }
-  .ct13-hero-content h2 span { color:#ffac42; }
+  .ct13-hero-content h1 { color:white;font-size:max(35px,2.9vw);line-height:1.23;margin:0 0 max(8px,.6vw);font-weight:800; }
+  .ct13-hero-content h1 span { color:#ffac42; }
   .ct13-slogan { color:#e5f3f8;font-size:max(21px,1.52vw);font-weight:700;line-height:1.4;margin:0 0 max(7px,.45vw); }
   .ct13-intro { color:#d6e8f2;font-size:max(16px,1vw);margin:0 0 max(13px,.8vw); }
   .ct13-benefits { display:flex;flex-wrap:wrap;justify-content:center;gap:max(8px,.55vw);margin-bottom:max(16px,.95vw); }
@@ -55,7 +55,7 @@
   .ct13-live .container { width:100%;max-width:none;padding-inline:0; }
   .ct13-legacy > summary { display:list-item;cursor:pointer;margin:18px auto;width:94%;padding:14px 20px;border:1px solid #d2e1e9;background:#f0f6fa;border-radius:10px;font-weight:700;color:#102f48; }
 }
-@media(min-width:1101px) and (max-width:1300px){.ct13-hero-content h2{font-size:33px}.ct13-slogan{font-size:20px}.ct13-feature h3{font-size:20px}.ct13-tile h3{font-size:13px}.ct13-tile p{font-size:11.5px}}
+@media(min-width:1101px) and (max-width:1300px){.ct13-hero-content h1{font-size:33px}.ct13-slogan{font-size:20px}.ct13-feature h3{font-size:20px}.ct13-tile h3{font-size:13px}.ct13-tile p{font-size:11.5px}}
 @media(prefers-reduced-motion:reduce){.ct13-feature,.ct13-tile{transition:none}}
 
 html[lang="ar"] .ct13-home :is(.ct13-feature,.ct13-tile,.ct13-quick>section,.ct13-live>section),html[lang="ar"] .ct13-home :is(.ct13-feature,.ct13-tile,.ct13-quick>section,.ct13-live>section) :is(h2,h3,p,span,a,button,strong) {font-family:"Cairo",Arial,"Segoe UI",Tahoma,sans-serif;}
@@ -76,7 +76,7 @@ html[lang="ar"] .ct13-home :is(.ct13-feature,.ct13-tile,.ct13-quick>section,.ct1
   body.home-page #header-placeholder .subscriber-global-entry .subscriber-global-trigger {min-height:30px;}
   .ct13-home .ct13-hero {min-height:max(218px,13.9vw);}
   .ct13-home .ct13-hero-content {padding:max(14px,.9vw) 3.5%;}
-  .ct13-home .ct13-hero-content h2 {font-size:max(30px,2.48vw);line-height:1.2;margin:0 0 5px;}
+  .ct13-home .ct13-hero-content h1 {font-size:max(30px,2.48vw);line-height:1.2;margin:0 0 5px;}
   .ct13-home .ct13-slogan {font-size:max(18px,1.35vw);line-height:1.35;margin:0 0 4px;}
   .ct13-home .ct13-intro {font-size:max(14px,.9vw);line-height:1.45;margin:0 0 8px;}
   .ct13-home .ct13-benefits {gap:8px;margin-bottom:9px;}
