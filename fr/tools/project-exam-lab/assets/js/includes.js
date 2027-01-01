@@ -11,7 +11,7 @@
     root.querySelectorAll('[data-app-src]').forEach(el => { el.src = new URL(el.dataset.appSrc, appRoot).href; });
   };
   const fallback = (kind, message) => kind === 'header'
-    ? `<header class="site-header includes-fallback"><nav class="nav" aria-label="Navigation principale"><a class="brand-text" href="${new URL('index.html', appRoot)}">ConsuTrain — Simulateur de gestion de projet</a><span>${message}</span></nav></header>`
+    ? `<header class="site-header includes-fallback"><nav class="nav" aria-label="Navigation principale"><a class="brand-text" href="/fr/">ConsuTrain — Simulateur de gestion de projet</a><span>${message}</span></nav></header>`
     : `<footer class="site-footer includes-fallback"><div class="footer-inner"><p>© ${new Date().getFullYear()} ConsuTrain — Tous droits réservés.</p><p>Développé par Youssef Joul.</p><p>${message}</p></div></footer>`;
 
   async function inject(id, file, kind) {
