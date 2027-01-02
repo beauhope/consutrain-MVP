@@ -7,6 +7,31 @@
   var previousPreferences = "";
   var rendered = false;
 
+  // An optional resource is a link only when both its destination and label are valid.
+  function renderResource(item, api, root) {
+    var resource = card.querySelector("[data-flash-resource]");
+    var href = "";
+    var label = item && typeof item.ctaText === "string" ? item.ctaText.trim() : "";
+    var target = item && typeof item.ctaHref === "string" ? item.ctaHref.trim() : "";
+    if (label && target && target.charAt(0) !== "#" && target.charAt(0) !== "?") {
+      try {
+        var resolved = new URL(api.resourceUrl(item, root, document.baseURI));
+        if (resolved.protocol === "https:" || resolved.protocol === "http:") href = resolved.href;
+      } catch (error) {
+        // A malformed optional destination must not prevent the flash from rendering.
+      }
+    }
+    var replacement = document.createElement(href ? "a" : "span");
+    replacement.setAttribute("data-flash-resource", "");
+    if (href) {
+      replacement.href = href;
+      replacement.textContent = label;
+    } else {
+      replacement.hidden = true;
+    }
+    resource.replaceWith(replacement);
+  }
+
   function render() {
     var api = window.ConsuTrainManagementFlash;
     var status = card.querySelector("[data-flash-status]");
@@ -29,12 +54,7 @@
       var action = card.querySelector("[data-flash-action]");
       action.textContent = item.action || "";
       action.hidden = !item.action;
-      var resource = card.querySelector("[data-flash-resource]");
-      resource.hidden = !item.ctaHref;
-      if (item.ctaHref) {
-        resource.textContent = item.ctaText;
-        resource.href = api.resourceUrl(item, root, document.baseURI);
-      }
+      renderResource(item, api, root);
       status.textContent = selection.fallback
         ? (lang === "fr" ? "Aucun flash ne correspond à ces préférences. Voici un autre rappel." : "لا توجد ومضة مطابقة لهذه الإعدادات؛ إليك ومضة أخرى.")
         : "";
@@ -44,6 +64,8 @@
       rendered = true;
       api.recordDisplay(lang, item.id);
     } catch (error) {
+      renderResource(null);
+      rendered = false;
       status.hidden = false;
       status.textContent = lang === "fr"
         ? "Le flash est indisponible. Retrouvez les flashs dans l’outil."
